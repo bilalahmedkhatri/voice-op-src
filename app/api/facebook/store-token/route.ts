@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { gatewayHeaders } from '@/app/lib/gatewayHeaders';
 import { requireUser, ownershipErrorResponse, OwnershipError } from '@/app/lib/auth/ownership';
 import { checkMetaAccountLimit } from '@/app/lib/credits';
+import {jsonObject,text} from '@/app/lib/validation';
 
 
 // POST /api/facebook/store-token - Store Page token, link Instagram profile, and proxy to FastAPI
@@ -10,8 +11,9 @@ export async function POST(request: NextRequest) {
     const context = await requireUser();
     const { user, sql } = context;
     const userId = user.id;
-    const body = await request.json();
+    const body = await jsonObject(request);
     const { page_id, access_token } = body;
+    const pageId=text(page_id,'Page ID'),accessToken=text(access_token,'Access token');
 
     if (!page_id || !access_token) {
       return NextResponse.json(
@@ -21,7 +23,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Enforce tier-based Meta account limits (Free: 1, Starter: 3, Pro: 10)
-    const limitCheck = await checkMetaAccountLimit(userId, page_id);
+    const limitCheck = await checkMetaAccountLimit(userId, pageId);
     if (!limitCheck.allowed) {
       return NextResponse.json(
         {
@@ -45,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     try {
       const graphUrl = `https://graph.facebook.com/v20.0/me?fields=id,name,category,picture{url},instagram_business_account{id,username,profile_picture_url}`;
-      const graphRes = await fetch(graphUrl, { headers: { Authorization: `Bearer ${access_token}` }, cache: 'no-store' });
+      const graphRes = await fetch(graphUrl, { headers: { Authorization: `Bearer ${accessToken}` }, cache: 'no-store' });
       if (!graphRes.ok) throw new OwnershipError('Unable to verify page access.', 403);
       if (graphRes.ok) {
         const graphData = await graphRes.json();

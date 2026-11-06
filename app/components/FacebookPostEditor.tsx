@@ -3,6 +3,7 @@
 import {useCopy} from '@/i18n/copy';
 
 import { ownerFetch as fetch } from '@/app/lib/ownerStorage';
+import { operationFetch } from '@/app/lib/operationFetch';
 
 import { useState, useRef, useEffect } from 'react';
 import {
@@ -53,7 +54,17 @@ export default function FacebookPostEditor({
   const [postToInstagram, setPostToInstagram] = useState(false);
 
   // Post Type: 'reel' | 'post' | 'photo' | 'video'
-  const [postType, setPostType] = useState<'reel' | 'post' | 'photo' | 'video'>('reel');
+  const [postType, setPostType] = useState<'reel' | 'post' | 'photo' | 'video'>('post');
+  const [publishingCaps,setPublishingCaps]=useState({destinations:['facebook'],post_types:['post','photo','video']});
+  useEffect(()=>{
+    let active=true;
+    void fetch('/api/facebook/capabilities').then(async response=>{
+      if(!response.ok)return;
+      const value=await response.json();
+      if(active&&Array.isArray(value.destinations)&&Array.isArray(value.post_types))setPublishingCaps(value);
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
 
   const [message, setMessage] = useState(initialData?.caption || '');
   const [title, setTitle] = useState(initialData?.title || '');
@@ -261,7 +272,7 @@ export default function FacebookPostEditor({
         formData.append('content_item_id', initialData.itemId);
       }
 
-      const res = await fetch('/api/facebook/post-pages', {
+      const res = await operationFetch('/api/facebook/post-pages', {
         method: 'POST',
         body: formData,
       });
@@ -421,7 +432,7 @@ export default function FacebookPostEditor({
                     type="checkbox"
                     checked={postToInstagram}
                     onChange={(e) => setPostToInstagram(e.target.checked)}
-                    disabled={!hasInstagram}
+                    disabled={!hasInstagram||!publishingCaps.destinations.includes('instagram')}
                     className="w-4 h-4 text-pink-600 rounded-sm focus:ring-pink-500 cursor-pointer disabled:cursor-not-allowed"
                   />
                   <FaInstagram className="text-pink-600 text-base shrink-0" />
@@ -459,6 +470,7 @@ export default function FacebookPostEditor({
                   <button
                     key={fmt.id}
                     type="button"
+                    disabled={!publishingCaps.post_types.includes(fmt.id)}
                     onClick={() => setPostType(fmt.id as any)}
                     className={`py-3 px-2 rounded-xl border text-xs font-bold flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer ${isActive
                         ? 'bg-[#ff7d6e] border-[#ff7d6e] text-white shadow-xs'

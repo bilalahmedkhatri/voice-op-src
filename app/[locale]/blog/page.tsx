@@ -6,7 +6,8 @@ import {getCopy} from '@/i18n/server';
 import React from 'react';
 import type { Metadata } from 'next';
 import PostList from '../../components/PostList';
-import {getLocalizedBlogPosts} from '@/i18n/blog';
+import {blogPage} from '@/app/lib/blog/service';
+import BlogPagination from '@/app/components/blog/BlogPagination';
 
 const pageMetadata: Metadata = {
   title: 'Creator Blog & Tutorials | GenZee Video',
@@ -17,13 +18,14 @@ const pageMetadata: Metadata = {
   },
 };
 
-export default async function Blogs({params}: {params: Promise<{locale: string}>}) {
+export default async function Blogs({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<{page?: string; category?: string}>}) {
   const copy = await getCopy();
 
 
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
-  const posts = (await getLocalizedBlogPosts(locale)).slice(0, 12);
+  const query = await searchParams;
+  const {posts, page, hasNext, unavailable} = await blogPage(locale, Number(query.page || 1), query.category);
 
   return (
     <div className="space-y-8">
@@ -35,6 +37,9 @@ export default async function Blogs({params}: {params: Promise<{locale: string}>
       </div>
 
       <PostList posts={posts} />
+      {unavailable && <p role="status" className="text-center text-slate-500">{copy("More articles are temporarily unavailable. Please try again shortly.")}</p>}
+      {!posts.length && !unavailable && <p className="text-center text-slate-500">{copy("No published articles found.")}</p>}
+      <BlogPagination locale={locale} page={page} hasNext={hasNext} category={query.category} />
     </div>
   );
 }

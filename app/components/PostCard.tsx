@@ -6,6 +6,7 @@ import {Link} from '@/i18n/navigation';
 
 interface PostCardProps {
   slug: string;
+  href?: string;
   title: string;
   description: string;
   imageUrl: string;
@@ -19,12 +20,13 @@ const truncateText = (text: string, maxLength: number) => {
   return text.slice(0, maxLength) + '...';
 };
 
-const PostCard: React.FC<PostCardProps> = ({ slug, title, description, imageUrl, tag }) => {
+const PostCard: React.FC<PostCardProps> = ({ slug, title, description, imageUrl, tag, href }) => {
   return (
-    <Link href={`/blog/${slug}`} className="block group text-inherit no-underline h-full">
+    <Link href={href || `/blog/${slug}`} className="block group text-inherit no-underline h-full">
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 overflow-hidden flex flex-col h-full cursor-pointer hover:-translate-y-1">
         <div className="relative w-full aspect-video">
           <Image
+            unoptimized={Boolean(href)}
             src={imageUrl}
             alt={title}
             fill
@@ -35,9 +37,9 @@ const PostCard: React.FC<PostCardProps> = ({ slug, title, description, imageUrl,
           </span>
         </div>
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#c83a2a] transition-colors leading-snug line-clamp-2">
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#c83a2a] transition-colors leading-snug line-clamp-2">
             {truncateText(title, 100)}
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-2 line-clamp-2 leading-relaxed">
             {truncateText(description, 120)}
           </p>

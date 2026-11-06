@@ -173,6 +173,7 @@ export default function JsonPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
       <div className="mx-auto space-y-6">
+        <WorkspacePageHeader title={copy("Dynamic Template Generator")} />
         {!isGenerated ? (
           <div className="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
             <div className="p-6 space-y-6">

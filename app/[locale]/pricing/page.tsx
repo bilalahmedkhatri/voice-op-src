@@ -1,3 +1,4 @@
+import {ENTITLEMENTS} from '@/app/lib/entitlements';
 import {localizedMetadata} from '@/i18n/metadata';
 import {isLocale} from '@/i18n/routing';
 import {notFound} from 'next/navigation';
@@ -121,8 +122,8 @@ const creditTable = [
 const comparison: { feature: string; free: string; starter: string; pro: string }[] = [
   { feature: "Credits included", free: "50 on sign-up", starter: "700", pro: "2,200 (with bonus)" },
   { feature: "Standard voices (Gemini, Fish Audio)", free: "Yes", starter: "Yes", pro: "Yes" },
-  { feature: "Premium ElevenLabs voices", free: "No", starter: "No", pro: "Yes" },
-  { feature: "Linked Facebook and Instagram accounts", free: "1", starter: "Up to 3", pro: "Up to 10" },
+  { feature: "Premium ElevenLabs voices", free: "Yes", starter: "Yes", pro: "Yes" },
+  { feature: "Linked Facebook and Instagram accounts", free: String(ENTITLEMENTS.free.maxMetaAccounts), starter: "Up to "+ENTITLEMENTS.starter.maxMetaAccounts, pro: "Up to "+ENTITLEMENTS.pro.maxMetaAccounts },
   { feature: "Schedule ahead", free: "Standard", starter: "Up to 75 days", pro: "Up to 75 days" },
   { feature: "Bulk scheduling", free: "No", starter: "No", pro: "Yes" },
   { feature: "Priority rendering", free: "No", starter: "No", pro: "Yes" },
@@ -185,7 +186,7 @@ export default function PricingPage() {
                   {[
                     copy("Enough for about 10 full automated Reels"),
                     copy("Standard Gemini and Fish Audio voices"),
-                    copy("Link 1 Facebook or Instagram page"),
+                    copy("Link up to 3 Meta (Facebook & Instagram) Accounts"),
                     copy("Standard scheduling"),
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-2.5">

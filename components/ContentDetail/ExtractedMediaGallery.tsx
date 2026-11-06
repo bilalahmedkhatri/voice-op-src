@@ -121,7 +121,7 @@ export default function ExtractedMediaGallery({
       <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <FiImage className="w-5 h-5 text-[#ff7d6e]" />
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">{copy("Extracted Media Gallery")}</h3>
+          <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">{copy("Extracted Media Gallery")}</h2>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <select

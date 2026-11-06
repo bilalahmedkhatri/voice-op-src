@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { gatewayHeaders } from '@/app/lib/gatewayHeaders';
-import { readFileSync, existsSync } from 'fs';
-import { join } from 'path';
+import { localVoiceSample } from '@/app/lib/voiceSample';
+import { ownershipErrorResponse } from '@/app/lib/auth/ownership';
 
 export async function GET(request: NextRequest) {
   try {
@@ -14,9 +14,8 @@ export async function GET(request: NextRequest) {
     }
 
     // 1. Check local pre-generated voice samples first (e.g. Kokoro 54 voices)
-    const localSamplePath = join(process.cwd(), 'app', 'voice_samples', `${voiceParam}.wav`);
-    if (existsSync(localSamplePath)) {
-      const audioBuffer = readFileSync(localSamplePath);
+    const audioBuffer = await localVoiceSample(voiceParam);
+    if (audioBuffer) {
       return new NextResponse(audioBuffer, {
         headers: {
           'Content-Type': 'audio/wav',
@@ -50,7 +49,7 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error proxying sample audio:', error);
-    return new NextResponse('Internal Server Error while fetching audio sample', { status: 500 });
+    return ownershipErrorResponse(error);
   }
 }
 

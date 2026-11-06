@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/lib/auth/googleAuth';
 import { getDb } from '@/app/lib/db';
 import { isDatabaseEnabled } from '@/app/lib/config';
+import {jsonObject,campaign,enumValue,text} from '@/app/lib/validation';
+import {ownershipErrorResponse} from '@/app/lib/auth/ownership';
 
 // GET /api/templates - Fetch authenticated user's JSON templates only
 export async function GET(request: NextRequest) {
@@ -78,8 +80,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Database unavailable' }, { status: 503 });
     }
 
-    const body = await request.json();
+    const body = await jsonObject(request);
     const { json_data } = body;
+    campaign(json_data);
 
     if (!json_data || typeof json_data !== 'object') {
       return NextResponse.json(
@@ -120,10 +123,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (error: any) {
     console.error('Error saving JSON template:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to save template' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }
 
@@ -144,8 +144,11 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Database unavailable' }, { status: 503 });
     }
 
-    const body = await request.json();
+    const body = await jsonObject(request);
     const { id, status, json_data } = body;
+    text(id,'Template ID');
+    if(status!==undefined)enumValue(status,['pending','confirmed','processing','completed','failed','published','scheduled','cancelled'] as const,'template status');
+    if(json_data!==undefined)campaign(json_data);
 
     if (!id) {
       return NextResponse.json({ error: 'Template ID is required' }, { status: 400 });
@@ -171,10 +174,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ success: true, message: 'Template updated successfully' });
   } catch (error: any) {
     console.error('Error updating template:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to update template' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }
 
@@ -216,9 +216,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true, message: 'Template deleted successfully' });
   } catch (error: any) {
     console.error('Error deleting template:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to delete template' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }

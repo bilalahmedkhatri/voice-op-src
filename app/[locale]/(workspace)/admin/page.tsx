@@ -260,6 +260,7 @@ export default function AdminVoiceStudioPage() {
 
   return (
     <div className="space-y-6 mx-auto">
+      <WorkspacePageHeader title={copy("GenZee Voice Studio")} />
 
       {/* Script Source Notification */}
       {sourceInfo && (
@@ -306,7 +307,7 @@ export default function AdminVoiceStudioPage() {
           {/* Right Column: Scrollable Playable Voices & Parameters */}
           <div className="xl:col-span-5 flex flex-col bg-slate-50/70 rounded-2xl p-3.5 sm:p-5">
             <section aria-label={copy("Voice parameters")}>
-              <h3 className="sr-only">{copy("Adjust Voice Parameters")}</h3>
+              <h2 className="sr-only">{copy("Adjust Voice Parameters")}</h2>
               <VoiceControls
                 params={params}
                 onParamsChange={setParams}

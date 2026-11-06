@@ -33,7 +33,9 @@ export default function IdentityBoundary({ children }: { children: React.ReactNo
         setScope(next);
         setFailed(false);
       } catch {
-        if (!disposed) { setScope(null); setFailed(true); }
+        // A failed background check is not evidence of an identity change.
+        // Explicit change notifications already hide the old identity before checking.
+        if (!disposed) setFailed(true);
       } finally { checking = false; }
     };
     void check();

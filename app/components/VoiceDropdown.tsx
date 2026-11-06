@@ -246,7 +246,7 @@ export default function VoiceDropdown({
               gap: ds.spacing.sm,
               marginBottom: ds.spacing.xs,
             }}>
-              <h4 style={{
+              <p style={{
                 fontSize: 'clamp(0.85rem, 2vw, 1rem)',
                 fontWeight: ds.typography.weights.semibold,
                 color: ds.colors.gray[900],
@@ -258,7 +258,7 @@ export default function VoiceDropdown({
                 maxWidth: '100%',
               }}>
                 {selectedVoiceData?.voice_name}
-              </h4>
+              </p>
               <button
                 onClick={handleChangeVoice}
                 style={{

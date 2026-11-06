@@ -57,7 +57,7 @@ export default function UsageCard({ quota }: UsageCardProps) {
       <div className="px-5 py-4 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FiBarChart2 className="w-4 h-4 text-[#ff7d6e]" />
-          <h3 className="text-sm font-semibold text-slate-900">{copy("Usage Details")}</h3>
+          <h2 className="text-sm font-semibold text-slate-900">{copy("Usage Details")}</h2>
         </div>
         <span className="text-[11px] text-slate-400 font-mono">{copy("24h Quota")}</span>
       </div>

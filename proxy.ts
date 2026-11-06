@@ -9,7 +9,15 @@ import {routing} from './i18n/routing';
 const localeMiddleware = createMiddleware(routing);
 
 export async function proxy(request: NextRequest) {
-  if (!/^\/api(?:\/|$)/.test(request.nextUrl.pathname)) return localeMiddleware(request);
+  if (!/^\/api(?:\/|$)/.test(request.nextUrl.pathname)) {
+    const path = request.nextUrl.pathname;
+    const status = /^\/[^/]+\/blog\/(?:posts\/)?[^/]+\/?$/.test(path)
+      ? await (await import('./app/lib/blog/request')).blogRequestStatus(path)
+      : undefined;
+    if (status === 503) return new NextResponse('Blog content is temporarily unavailable.', {status, headers: {'Cache-Control': 'no-store'}});
+    const response = localeMiddleware(request);
+    return status ? new NextResponse(response.body, {status, headers: response.headers}) : response;
+  }
   // Disabled payment callbacks cannot mutate balances; future callbacks need provider verification.
   if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method) && request.nextUrl.pathname !== '/api/billing/webhook' && !isSameOriginMutation(request)) {
     return NextResponse.json({ error: 'Request origin is not allowed.' }, { status: 403 });
@@ -26,7 +34,7 @@ export async function proxy(request: NextRequest) {
         });
       }
     } catch {
-      return NextResponse.json({ error: 'Unable to verify account identity.' }, { status: 401 });
+      return NextResponse.json({ error: 'Unable to verify account identity.' }, { status: 503, headers: {'Cache-Control':'private, no-store'} });
     }
   }
   const response = NextResponse.next();

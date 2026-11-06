@@ -1,3 +1,4 @@
+import {ENTITLEMENTS} from '../entitlements';
 export interface TopupPackage {
   id: 'starter' | 'pro';
   name: string;
@@ -20,11 +21,11 @@ export const TOPUP_PACKAGES: Record<'starter' | 'pro', TopupPackage> = {
     credits: 700,
     tier: 'starter',
     reelsCapability: 140,
-    metaAccounts: 3,
+    metaAccounts: ENTITLEMENTS.starter.maxMetaAccounts,
     features: [
       '700 Non-expiring Credits',
       'Enough for 140 Full Automated Reels',
-      'Link up to 3 Meta (Facebook & Instagram) Accounts',
+      'Link up to 10 Meta (Facebook & Instagram) Accounts',
       'Standard Gemini & Fish Audio Synthesis',
       'Full 75-Day Advance Meta Scheduling',
     ],
@@ -37,13 +38,13 @@ export const TOPUP_PACKAGES: Record<'starter' | 'pro', TopupPackage> = {
     credits: 2200,
     tier: 'pro',
     reelsCapability: 440,
-    metaAccounts: 10,
+    metaAccounts: ENTITLEMENTS.pro.maxMetaAccounts,
     badge: 'Best Value (+100 Bonus Credits)',
     features: [
       '2,200 Non-expiring Credits (Bonus Included)',
       'Enough for 440 Full Automated Reels',
       'Premium Voices (ElevenLabs) Unlocked',
-      'Link up to 10 Meta (Facebook & Instagram) Accounts',
+      'Link up to 50 Meta (Facebook & Instagram) Accounts',
       'Bulk Scheduling & Priority Rendering',
     ],
   },

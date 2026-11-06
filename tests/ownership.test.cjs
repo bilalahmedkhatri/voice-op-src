@@ -39,6 +39,11 @@ Module._load = function (request, parent, isMain) {
     SESSION_COOKIE_NAME: 'vg_session_token', SESSION_MAX_AGE: 100,
   };
   if (path.endsWith('/app/lib/db/index.ts')) return { getDb: () => sql };
+  if (path.endsWith('/app/lib/generationCatalog.ts')) return {generationProvider:async()=> 'gemini'};
+  if (path.endsWith('/app/lib/operations.ts')) {
+    const actual=originalLoad.call(this,request,parent,isMain);
+    return {...actual,reserveOperation:async(_user,key)=>({operation_key:key,replayed:false,state:'reserved',balance:48}),finishOperation:async()=>{}};
+  }
   if (path.endsWith('/app/lib/credits.ts')) return {
     verifyCreditBalance: async () => ({ ok: true }),
     deductCredits: async () => ({ balanceAfter: 48 }),
@@ -85,7 +90,7 @@ function metadataWav() {
   return wav;
 }
 const request = (path, body, method = 'POST') => new NextRequest('http://localhost:3000' + path, {
-  method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+  method, ...(body ? { headers: { 'Content-Type': 'application/json','Idempotency-Key':'test-operation-key-123' }, body: JSON.stringify(body) } : {}),
 });
 beforeEach(() => {
   process.env.GATEWAY_API_KEY = 'isolated-test-app-key';

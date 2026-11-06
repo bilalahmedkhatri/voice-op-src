@@ -6,6 +6,8 @@ import React from 'react';
 import {Link} from '@/i18n/navigation';
 import { FiArrowUp } from 'react-icons/fi';
 
+import LanguageSwitcher from '@/app/components/LanguageSwitcher';
+
 export default function FooterBottomBar() {
   const copy = useCopy();
 
@@ -16,9 +18,16 @@ export default function FooterBottomBar() {
 
   return (
     <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-        <p>
-          &copy; {new Date().getFullYear()} {copy(" GenZee Video (")}<span className="font-mono text-slate-400">{copy("genzee.video")}</span>{copy("). All rights reserved.")}</p>
+      <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-center sm:text-left">
+        <div
+          className="footerBottomLeft flex items-center gap-5"
+          style={{ display: 'flex', alignItems: 'center', gap: '20px' }}
+        >
+          <LanguageSwitcher />
+          <p>
+            &copy; {new Date().getFullYear()} {copy(" GenZee Video (")}<span className="font-mono text-slate-400">{copy("genzee.video")}</span>{copy("). All rights reserved.")}
+          </p>
+        </div>
         <span className="hidden sm:inline text-slate-700">•</span>
         <span className="text-slate-400">
           {copy("Engineered for creator performance, security & privacy.")}</span>

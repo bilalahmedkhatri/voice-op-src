@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/app/lib/auth/googleAuth';
 import { getDb } from '@/app/lib/db';
 import { isDatabaseEnabled } from '@/app/lib/config';
+import {jsonObject,text,parameters as validateParameters} from '@/app/lib/validation';
+import {ownershipErrorResponse} from '@/app/lib/auth/ownership';
 
 // GET /api/presets - Fetch user's saved voice presets
 export async function GET() {
@@ -58,7 +60,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Database unavailable' }, { status: 503 });
     }
 
-    const body = await request.json();
+    const body = await jsonObject(request);
     const {
       preset_name,
       model_id,
@@ -68,6 +70,9 @@ export async function POST(request: NextRequest) {
       gender = 'Female',
       parameters = {},
     } = body;
+    text(preset_name,'Preset name');text(model_id,'Model ID');text(voice_id,'Voice ID');
+    if(voice_name!==undefined)text(voice_name,'Voice name');
+    text(language,'Language');text(gender,'Gender');validateParameters(parameters);
 
     if (!preset_name || !voice_id || !model_id) {
       return NextResponse.json(
@@ -112,10 +117,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (error: any) {
     console.error('Error saving voice preset:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to save preset' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }
 
@@ -151,9 +153,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true, message: 'Preset deleted successfully' });
   } catch (error: any) {
     console.error('Error deleting preset:', error);
-    return NextResponse.json(
-      { error: error?.message || 'Failed to delete preset' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }

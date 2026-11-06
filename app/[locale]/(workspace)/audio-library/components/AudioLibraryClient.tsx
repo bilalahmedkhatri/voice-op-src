@@ -14,6 +14,8 @@ import { useAudioSelection } from '../hooks/useAudioSelection';
 import { downloadAudio } from '../utils/formatters';
 import type { AudioItem } from '../types';
 
+import WorkspacePageHeader from "@/app/components/workspace/WorkspacePageHeader";
+
 export default function AudioLibraryClient() {
   const copy = useCopy();
 
@@ -62,6 +64,7 @@ export default function AudioLibraryClient() {
 
   return (
     <div className="space-y-6 mx-auto">
+      <WorkspacePageHeader title={copy("GenZee Audio Library")} />
       <PendingAudioJobs />
       {selection.selectedIds.length > 0 && <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="text-slate-600">{selection.selectedIds.length} {copy(" selected")}</span>

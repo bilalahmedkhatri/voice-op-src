@@ -5,6 +5,7 @@ import {useCopy} from '@/i18n/copy';
 import React from 'react';
 import {Link} from '@/i18n/navigation';
 import { FiArrowRight } from 'react-icons/fi';
+import LanguageSwitcher from '@/app/components/LanguageSwitcher';
 
 export default function ShowcaseFooter() {
   const copy = useCopy();
@@ -45,7 +46,10 @@ export default function ShowcaseFooter() {
             <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">{copy("Privacy Policy")}</Link>
           </nav>
 
-          <p>&copy; {new Date().getFullYear()} {copy(" GenZee Video (genzee.video). All rights reserved.")}</p>
+          <div className="footerBottomLeft flex items-center gap-5" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <LanguageSwitcher />
+            <p>&copy; {new Date().getFullYear()} {copy(" GenZee Video (genzee.video). All rights reserved.")}</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -219,10 +219,13 @@ export default function TemplatesDashboard() {
 
   if (error) {
     return (
-      <div className="flex items-center gap-2 p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
-        <FiAlertCircle className="w-5 h-5" />
-        <p>{errorCopy(error, copy)}</p>
-      </div>
+      <>
+        <WorkspacePageHeader title={copy("Saved Templates")} />
+        <div className="flex items-center gap-2 p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
+          <FiAlertCircle className="w-5 h-5" />
+          <p>{errorCopy(error, copy)}</p>
+        </div>
+      </>
     );
   }
 
@@ -237,6 +240,7 @@ export default function TemplatesDashboard() {
 
   return (
     <div className="space-y-6">
+      <WorkspacePageHeader title={copy("Saved Templates")} />
       {/* Platform Filter Tabs */}
       <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
         <FilterTab

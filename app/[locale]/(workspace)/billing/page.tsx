@@ -90,6 +90,7 @@ export default function BillingPage() {
 
   return (
     <div className="w-full space-y-6 mx-auto animate-in fade-in duration-300">
+      <WorkspacePageHeader title={copy("Pricing & Wallet Management")} />
       {/* 2. Celebration Notification (if returning from payment) */}
       {showCelebration && (
         <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs font-bold text-emerald-900 flex items-center justify-between shadow-xs animate-in slide-in-from-top-2">

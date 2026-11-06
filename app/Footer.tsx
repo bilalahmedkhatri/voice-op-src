@@ -5,6 +5,7 @@ import {useCopy, copyData} from '@/i18n/copy';
 import React from 'react';
 import {Link} from '@/i18n/navigation';
 import { FaHeart } from 'react-icons/fa';
+import LanguageSwitcher from '@/app/components/LanguageSwitcher';
 
 const footerLinks = [
   { href: '/about-us', text: 'About Us' },
@@ -49,7 +50,10 @@ export default function Footer() {
             >
               {copy("AzeemLAB API")}</a>
           </p>
-          <p>&copy; {new Date().getFullYear()} {copy(" GenZee Video (")}<a href="https://www.genzee.video" className="hover:text-slate-600 transition-colors">{copy("genzee.video")}</a>{copy("). All rights reserved.")}</p>
+          <div className="footerBottomLeft flex items-center gap-5" style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <LanguageSwitcher theme="light" />
+            <p>&copy; {new Date().getFullYear()} {copy(" GenZee Video (")}<a href="https://www.genzee.video" className="hover:text-slate-600 transition-colors">{copy("genzee.video")}</a>{copy("). All rights reserved.")}</p>
+          </div>
         </div>
       </div>
     </footer>

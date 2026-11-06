@@ -1,8 +1,12 @@
+import {jsonObject, text as validateText, parameters} from '@/app/lib/validation';
+import {gatewayBase} from '@/app/lib/gateway';
+import {generationProvider} from '@/app/lib/generationCatalog';
+import {operationKey,reserveOperation,replayOperation,finishOperation,OperationResponse,type Operation} from '@/app/lib/operations';
 import { NextRequest, NextResponse } from 'next/server';
 import { gatewayHeaders } from '@/app/lib/gatewayHeaders';
 import { formatErrorMessage } from '@/app/lib/errorUtils';
 import { isDatabaseEnabled } from '@/app/lib/config';
-import { verifyCreditBalance, deductCredits, ActionType } from '@/app/lib/credits';
+import { ActionType } from '@/app/lib/credits';
 import { calculateVoiceCost } from '@/app/lib/pricing';
 import { requireUser, requireOwnedTemplateItem, OwnershipError } from '@/app/lib/auth/ownership';
 import { getGuestOwner, issueGuestJobToken } from '@/app/lib/auth/guestOwner';
@@ -11,9 +15,13 @@ import { audioMetadata } from '@/app/lib/audioMetadata';
 
 export async function POST(request: NextRequest) {
   const startTime = Date.now();
+  let accounting: {userId:string;key:string;operation:Operation}|null=null;
+  let submissionStarted=false;
+  let accepted=false;
+  let replayData: Record<string,unknown>|null=null;
 
   try {
-    const body = await request.json();
+    const body = await jsonObject(request);
     const {
       text,
       voice_id,
@@ -32,9 +40,19 @@ export async function POST(request: NextRequest) {
       lang = 'en-us'
     } = body;
 
-    const targetVoiceId = voice_id || voice;
-    const targetModelId = model_id || modelId;
-    const targetProvider = provider || (targetModelId?.toLowerCase().includes('kokoro') ? 'kokoro' : 'gemini');
+    validateText(model_id||modelId,'Model ID');
+    validateText(voice_id||voice,'Voice ID');
+    if(provider!==undefined)validateText(provider,'Provider');
+    parameters(options);
+    if(body.extra_params!==undefined)parameters(body.extra_params);
+    for(const [key,value] of Object.entries({speed,pitch,volume,temperature,top_p,repetition_penalty})) {
+      if(value!==undefined&&(typeof value!=='number'||!Number.isFinite(value)))throw new OwnershipError('Invalid '+key,400);
+    }
+    if(tone!==undefined)validateText(tone,'Tone');
+    validateText(lang,'Language');
+    const targetVoiceId = validateText(voice_id || voice,'Voice ID');
+    const targetModelId = validateText(model_id || modelId,'Model ID');
+    const suppliedProvider = provider ? validateText(provider,'Provider') : undefined;
 
     if (!text || typeof text !== 'string' || !text.trim()) {
       return NextResponse.json(
@@ -63,12 +81,14 @@ export async function POST(request: NextRequest) {
     const sql = context?.sql ?? null;
     const guestOwner = context ? null : await getGuestOwner(true);
     if (guestOwner) issueGuestJobToken(guestOwner, 'configuration-check');
-    const templateId = body.templateId;
-    const itemId = body.itemId;
+    operationKey(request);
+    const templateId = body.templateId ? validateText(body.templateId,'Template ID') : undefined;
+    const itemId = body.itemId ? validateText(body.itemId,'Item ID') : undefined;
     if (templateId || itemId) {
       if (!context) throw new OwnershipError('Sign in to attach audio to a template.', 401);
       await requireOwnedTemplateItem(context, templateId, itemId);
     }
+    const targetProvider = await generationProvider(targetModelId,suppliedProvider,targetVoiceId);
 
     // Determine credit action type: ElevenLabs = premium (4 credits), Gemini/Fish = standard (2 credits)
     const isElevenLabs = targetModelId.toLowerCase().includes('elevenlabs') || targetProvider?.toLowerCase().includes('eleven');
@@ -76,63 +96,16 @@ export async function POST(request: NextRequest) {
 
     const calculatedCost = calculateVoiceCost(text.length, targetModelId, targetProvider);
 
-    // Strict balance check before any API call is triggered
-    if (user && isDatabaseEnabled()) {
-      const creditCheck = await verifyCreditBalance(user.id, creditAction, calculatedCost);
-      if (!creditCheck.ok) {
-        return NextResponse.json(
-          {
-            error: creditCheck.error,
-            code: creditCheck.code || 'INSUFFICIENT_CREDITS',
-            requiredCredits: creditCheck.requiredCredits,
-            availableCredits: creditCheck.availableCredits,
-            tier: creditCheck.tier,
-          },
-          { status: 402 }
-        );
-      }
+    if(user){
+      const key=operationKey(request);
+      const operation=await reserveOperation(user.id,key,body,creditAction,calculatedCost,text.length);
+      if(operation.replayed&&operation.state==='submitted'&&typeof operation.result?.job_id==='string')replayData=operation.result;
+      else {const replay=replayOperation(operation);if(replay)return replay;}
+      accounting={userId:user.id,key,operation};
     }
-
-    if (user && sql) {
-      const quotaRows = await sql`
-        SELECT generations_used, max_daily_generations, max_chars_per_request, chars_used_today, max_daily_chars, reset_at
-        FROM user_quotas
-        WHERE user_id = ${user.id}
-        LIMIT 1
-      `;
-
-      if (quotaRows && quotaRows.length > 0) {
-        const q = quotaRows[0];
-        const isResetDue = new Date() >= new Date(q.reset_at);
-
-        if (isResetDue) {
-          const nextReset = new Date();
-          nextReset.setUTCHours(24, 0, 0, 0);
-          await sql`
-            UPDATE user_quotas
-            SET generations_used = 0, chars_used_today = 0, reset_at = ${nextReset.toISOString()}, updated_at = NOW()
-            WHERE user_id = ${user.id}
-          `;
-        } else {
-          if (q.max_daily_generations > 0 && q.generations_used >= q.max_daily_generations) {
-            return NextResponse.json(
-              { error: `Daily generation limit (${q.max_daily_generations}) reached. Resets at midnight UTC.` },
-              { status: 429 }
-            );
-          }
-          if (q.max_daily_chars > 0 && q.chars_used_today + text.length > q.max_daily_chars) {
-            return NextResponse.json(
-              { error: `Daily character quota limit (${q.max_daily_chars.toLocaleString()}) exceeded.` },
-              { status: 429 }
-            );
-          }
-        }
-      }
-    }
-
     // Combine any top-level option props into options dict
-    const mergedOptions = {
-      ...options,
+    const mergedOptions: Record<string,unknown> = {
+      ...parameters(options),
       ...(speed !== undefined ? { speed } : {}),
       ...(pitch !== undefined ? { pitch } : {}),
       ...(volume !== undefined ? { volume } : {}),
@@ -154,7 +127,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Forward to dynamic API (6 core fields guaranteed)
-    const apiUrl = process.env.VOICEOVER_API_URL || 'http://localhost:8000';
+    const apiUrl = gatewayBase();
     const payload: Record<string, unknown> = {
       title: body.title || "Voiceover Script",
       text: text,
@@ -170,24 +143,26 @@ export async function POST(request: NextRequest) {
 
     let response: Response;
     try {
-      response = await fetch(`${apiUrl}/api/v1/audio/tts`, {
+      submissionStarted=true;
+      response = replayData ? Response.json(replayData) : await fetch(`${apiUrl}/api/v1/audio/tts`, {
         method: 'POST',
-        headers: gatewayHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify(payload),
+        headers: gatewayHeaders({ 'Content-Type': 'application/json', 'Idempotency-Key': operationKey(request),
+          'X-External-User-ID': user?.id || guestOwner || '' }),
+        body: JSON.stringify(payload), signal: AbortSignal.any([request.signal,AbortSignal.timeout(60000)]),
       });
     } catch {
       throw new Error(`Unable to reach backend API at ${apiUrl}. Please ensure the backend server is running.`);
     }
 
     if (!response.ok) {
-      let errorMessage = 'Failed to generate voiceover';
-      try {
-        const errorData = await response.json();
-        errorMessage = formatErrorMessage(errorData);
-      } catch {
-        errorMessage = (await response.text()) || `Backend API returned status ${response.status}`;
+      const raw=await response.text();
+      let errorMessage='Voice service could not complete this request.';
+      try{errorMessage=formatErrorMessage(JSON.parse(raw));}catch{}
+      const status=response.status===429?429:response.status>=500?502:response.status;
+      if(accounting&&response.status>=400&&response.status<500){
+        await finishOperation(accounting.userId,accounting.key,'rejected',{error:errorMessage},status);accounting=null;
       }
-      throw new Error(errorMessage);
+      throw new OwnershipError(errorMessage,status);
     }
 
     // Read audio data and convert to base64 data URI to match existing UI expectations
@@ -200,43 +175,29 @@ export async function POST(request: NextRequest) {
       
       const jobId = data.job_id || data.task_id;
       if (typeof jobId !== 'string' || !jobId) throw new OwnershipError('Invalid generation response.', 502);
+      if(accounting){
+        await finishOperation(accounting.userId,accounting.key,'submitted',{...data,remaining_credits:accounting.operation.balance??replayData?.remaining_credits??null});
+        accepted=true;
+      }
       if (context && sql && user) {
         const rows = await sql`INSERT INTO generation_history
           (id, user_id, prompt_text, model_id, model_name, voice_id, voice_name, audio_url, parameters, created_at)
           VALUES (${jobId}, ${user.id}, ${text}, ${targetModelId}, ${targetModelId},
             ${targetVoiceId}, ${targetVoiceId}, NULL, ${JSON.stringify({ ...mergedOptions, server_owned_job: true })}::jsonb, NOW())
+          ON CONFLICT(id) DO UPDATE SET id=EXCLUDED.id WHERE generation_history.user_id=EXCLUDED.user_id
           RETURNING *`;
+        if(!rows.length)throw new OwnershipError('Unable to register this audio job.',503);
         if (templateId && itemId) await linkOwnedAudioJob(context, templateId, itemId, rows[0]);
       }
 
-      // Update quota and deduct credits even for async jobs
-      let asyncRemainingCredits: number | null = null;
-      if (user && sql) {
-        try {
-          const deductRes = await deductCredits(user.id, creditAction, {
-            description: `${targetModelId} Voiceover (${targetVoiceId})`,
-            metadata: { textLength: text.length, voice: targetVoiceId, model: targetModelId },
-            customAmount: calculatedCost,
-          });
-          asyncRemainingCredits = deductRes.balanceAfter;
-
-          await sql`
-            UPDATE user_quotas
-            SET generations_used = generations_used + 1,
-                chars_used_today = chars_used_today + ${text.length},
-                updated_at = NOW()
-            WHERE user_id = ${user.id}
-          `;
-        } catch (dbError) {
-          console.error('Failed to update quota/credits in DB:', dbError);
-        }
-      }
-
-      return NextResponse.json({
+      const asyncRemainingCredits=accounting?.operation.balance??null;
+      const result={
         ...data,
         job_token: guestOwner ? issueGuestJobToken(guestOwner, jobId) : undefined,
         remaining_credits: asyncRemainingCredits,
-      });
+      };
+      if(accounting)await finishOperation(accounting.userId,accounting.key,'submitted',result);
+      return NextResponse.json(result);
     }
 
     const base64Audio = Buffer.from(arrayBuffer).toString('base64');
@@ -245,7 +206,7 @@ export async function POST(request: NextRequest) {
 
     const id = `${user ? 'gh' : 'vo'}_${crypto.randomUUID().replace(/-/g, '')}`;
     const elapsedSeconds = Math.round(((Date.now() - startTime) / 1000) * 10) / 10;
-    let remainingCredits: number | null = null;
+    const remainingCredits=accounting?.operation.balance??null;
 
     // Save record to DB for authenticated user
     if (user && sql) {
@@ -272,28 +233,13 @@ export async function POST(request: NextRequest) {
         `;
         if (context && templateId && itemId) await linkOwnedAudioJob(context, templateId, itemId, saved[0]);
 
-        await sql`
-          UPDATE user_quotas
-          SET generations_used = generations_used + 1,
-              chars_used_today = chars_used_today + ${text.length},
-              updated_at = NOW()
-          WHERE user_id = ${user.id}
-        `;
-
-        const deductRes = await deductCredits(user.id, creditAction, {
-          description: `${targetModelId} Voiceover (${targetVoiceId})`,
-          referenceId: historyId,
-          metadata: { textLength: text.length, voice: targetVoiceId, model: targetModelId },
-          customAmount: calculatedCost,
-        });
-        remainingCredits = deductRes.balanceAfter;
       } catch (dbError) {
         console.error('Failed to log generation history or deduct credits in DB:', dbError);
         throw new OwnershipError('Unable to save your voiceover. Please check your history before retrying.', 500);
       }
     }
 
-    return NextResponse.json({
+    const result={
       id: id,
       audio_url: audioUrl,
       voice_name: targetVoiceId,
@@ -306,8 +252,15 @@ export async function POST(request: NextRequest) {
       remaining_credits: remainingCredits,
       reset_at: null,
       model_id: targetModelId,
-    });
+    };
+    if(accounting)await finishOperation(accounting.userId,accounting.key,'completed',result);
+    return NextResponse.json(result);
   } catch (error) {
+    if(error instanceof OperationResponse)return error.response;
+    if(accounting&&!accepted){
+      await finishOperation(accounting.userId,accounting.key,submissionStarted?'uncertain':'rejected',
+        {error:'Unable to confirm this operation. Check your history before retrying.'},503).catch(()=>{});
+    }
     const errorMsg = formatErrorMessage(error);
     return NextResponse.json(
       { error: errorMsg },

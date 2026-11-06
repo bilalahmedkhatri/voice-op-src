@@ -113,55 +113,24 @@ export async function createOrUpdateUserAndSession(googleUser: {
     const expiresAt = new Date(Date.now() + SESSION_MAX_AGE * 1000).toISOString();
 
     // 1. Upsert User by google_id
-    const userResult = await sql`
-      INSERT INTO users (id, email, name, image, google_id, available_credits, tier, created_at, updated_at)
-      VALUES (${userId}, ${googleUser.email}, ${googleUser.name}, ${googleUser.picture}, ${googleUser.sub}, 50, 'free', NOW(), NOW())
-      ON CONFLICT (google_id) DO UPDATE 
-      SET email = ${googleUser.email}, name = ${googleUser.name}, image = ${googleUser.picture}, updated_at = NOW()
-      RETURNING id, email, name, image, google_id, available_credits, tier, (xmax = 0) AS is_new_user
-    `;
-
-    const activeUserId = userResult[0].id;
-    const isNewUser = Boolean(userResult[0]?.is_new_user);
-
-    // Record welcome bonus in credit_history for new registrations
-    if (isNewUser) {
-      try {
-        const crdId = `crd_${crypto.randomUUID().replace(/-/g, '')}`;
-        await sql`
-          INSERT INTO credit_history (id, user_id, amount, balance_after, action_type, description, metadata, created_at)
-          VALUES (
-            ${crdId},
-            ${activeUserId},
-            50,
-            50,
-            'welcome_bonus',
-            'Welcome Bonus (50 Free Credits)',
-            ${JSON.stringify({ reason: 'registration' })}::jsonb,
-            NOW()
-          )
-        `;
-      } catch (ledgerErr) {
-        console.error('Failed to log welcome bonus ledger:', ledgerErr);
-      }
-    }
-
-    // 2. Initialize user quota if not exists
-    const resetDate = new Date();
-    resetDate.setUTCHours(24, 0, 0, 0); // Next UTC midnight
-
     await sql`
-      INSERT INTO user_quotas (user_id, generations_used, max_daily_generations, max_chars_per_request, chars_used_today, max_daily_chars, reset_at, updated_at)
-      VALUES (${activeUserId}, 0, 5, 2500, 0, 12500, ${resetDate.toISOString()}, NOW())
-      ON CONFLICT (user_id) DO NOTHING
+      WITH registered AS (
+        INSERT INTO users(id,email,name,image,google_id,available_credits,tier,created_at,updated_at)
+        VALUES(${userId},${googleUser.email},${googleUser.name},${googleUser.picture},${googleUser.sub},50,'free',now(),now())
+        ON CONFLICT(google_id) DO UPDATE SET email=EXCLUDED.email,name=EXCLUDED.name,image=EXCLUDED.image,updated_at=now()
+        RETURNING id,(xmax=0) AS new_user
+      ), bonus AS (
+        INSERT INTO credit_history(id,user_id,amount,balance_after,action_type,description,reference_id,metadata)
+        SELECT 'crd_'||replace(gen_random_uuid()::text,'-',''),id,50,50,'welcome_bonus','Welcome Bonus (50 Free Credits)',id,'{}'::jsonb
+        FROM registered WHERE new_user RETURNING id
+      ), quota AS (
+        INSERT INTO user_quotas(user_id,generations_used,max_daily_generations,max_chars_per_request,chars_used_today,max_daily_chars,reset_at)
+        SELECT id,0,5,2500,0,12500,(date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC')+interval '1 day'
+        FROM registered ON CONFLICT(user_id) DO NOTHING RETURNING user_id
+      )
+      INSERT INTO sessions(id,user_id,session_token,expires,created_at)
+      SELECT ${sessionId},id,${sessionToken},${expiresAt},now() FROM registered
     `;
-
-    // 3. Insert Session
-    await sql`
-      INSERT INTO sessions (id, user_id, session_token, expires, created_at)
-      VALUES (${sessionId}, ${activeUserId}, ${sessionToken}, ${expiresAt}, NOW())
-    `;
-
     return sessionToken;
   } catch (error) {
     console.error('Error creating user session in DB:', error);
@@ -176,7 +145,7 @@ export async function getCurrentUser(): Promise<DbUser | null> {
   if (!sessionToken) return null;
 
   const sql = getDb();
-  if (!sql) return null;
+  if (!sql) throw new Error('Account storage is unavailable.');
 
   try {
     const result = await sql`
@@ -192,7 +161,7 @@ export async function getCurrentUser(): Promise<DbUser | null> {
     return result[0] as DbUser;
   } catch (error) {
     console.error('Error fetching current user:', error);
-    return null;
+    throw new Error('Account storage is unavailable.');
   }
 }
 

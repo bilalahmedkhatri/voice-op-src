@@ -3,6 +3,7 @@
 import {useCopy} from '@/i18n/copy';
 
 import { ownerFetch as fetch } from '@/app/lib/ownerStorage';
+import { operationFetch } from '@/app/lib/operationFetch';
 
 import { currentOwnerScope, setOwnerScope, resolveOwnerScope, ownerDrafts } from '@/app/lib/ownerStorage';
 
@@ -226,7 +227,7 @@ export function useVoiceGenerator() {
         const itemId = ownerDrafts.getItem('pending_voice_item_id');
         const cachedTitle = typeof window !== 'undefined' ? ownerDrafts.getItem("pending_voice_title") : null;
 
-        const response = await fetch('/api/voiceover', {
+        const response = await operationFetch('/api/voiceover', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

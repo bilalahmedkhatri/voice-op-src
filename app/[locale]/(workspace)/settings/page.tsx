@@ -7,6 +7,7 @@ import SignInLink from '@/app/components/SignInLink';
 import {useCopy} from '@/i18n/copy';
 
 import { ownerFetch as fetch } from '@/app/lib/ownerStorage';
+import WorkspacePageHeader from "@/app/components/workspace/WorkspacePageHeader";
 import WorkspaceLoading from "@/app/components/WorkspaceLoading";
 
 import React, { useState, useEffect } from "react";
@@ -140,17 +141,20 @@ export default function SettingsPage() {
 
   if (error) {
     return (
-      <div className="w-full flex items-center justify-between p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 shadow-xs">
-        <div className="flex items-center gap-3">
-          <FiAlertCircle className="w-5 h-5 flex-shrink-0 text-rose-500" />
-          <p className="text-sm font-medium">{errorCopy(error, copy)}</p>
+      <>
+        <WorkspacePageHeader title={copy("Account & Settings")} />
+        <div className="w-full flex items-center justify-between p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 shadow-xs">
+          <div className="flex items-center gap-3">
+            <FiAlertCircle className="w-5 h-5 flex-shrink-0 text-rose-500" />
+            <p className="text-sm font-medium">{errorCopy(error, copy)}</p>
+          </div>
+          <button
+            onClick={fetchSettings}
+            className="px-3.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          >
+            {copy("Retry")}</button>
         </div>
-        <button
-          onClick={fetchSettings}
-          className="px-3.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
-        >
-          {copy("Retry")}</button>
-      </div>
+      </>
     );
   }
 
@@ -177,6 +181,7 @@ export default function SettingsPage() {
 
   return (
     <div className="w-full space-y-6 animate-in fade-in duration-300">
+      <WorkspacePageHeader title={copy("Account & Settings")} />
       {/* 2. Top Overview Stat Cards */}
       <SettingsStats
         quota={quota}

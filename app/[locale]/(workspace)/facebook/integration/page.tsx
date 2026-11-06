@@ -150,6 +150,7 @@ export default function WorkspaceFacebookIntegrationPage() {
 
   return (
     <div className="space-y-6 pb-16">
+      <WorkspacePageHeader title={copy("Facebook & Instagram Studio")} />
 
       {/* Prefill Notification Banner */}
       {prefilledData && (

@@ -1,6 +1,5 @@
 'use client';
 
-import LanguageSelector from '@/app/components/LanguageSelector';
 import {useCopy} from '@/i18n/copy';
 
 import React, { useState } from 'react';
@@ -41,7 +40,6 @@ export default function LandingNavbar() {
             {copy("Pricing")}</Link>
         </nav>
 
-        <LanguageSelector />
         {/* CTA Actions */}
         <div className="hidden sm:flex items-center gap-3">
           <Link

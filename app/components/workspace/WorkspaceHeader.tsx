@@ -43,7 +43,7 @@ export default function WorkspaceHeader({ isSidebarOpen, onOpenSidebar, wallet, 
         </button>
         <span data-workspace-title title={pageTitle} className="truncate font-bold text-slate-900 text-sm">{pageTitle}</span>
       </div>
-      <LanguageSelector />
+      <LanguageSelector direction="down" theme="light" />
       <div aria-label={copy("Wallet balance")} aria-live="polite" className="shrink-0">
         <TopUpButton availableCredits={wallet?.credits?.toLocaleString(localeTag) ?? "—"} userTier={wallet?.tier} disabled={!wallet || wallet.credits === null} />
       </div>

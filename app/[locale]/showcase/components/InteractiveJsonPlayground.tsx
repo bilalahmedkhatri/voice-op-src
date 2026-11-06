@@ -455,9 +455,9 @@ export default function InteractiveJsonPlayground() {
                               </span>
                             )}
                           </div>
-                          <h4 className="font-bold text-slate-900 text-sm pt-1 leading-snug">
+                          <h3 className="font-bold text-slate-900 text-sm pt-1 leading-snug">
                             {currentYoutubeItem.title}
-                          </h4>
+                          </h3>
                           {currentYoutubeItem.hook && (
                             <p className="text-slate-500 italic text-xs mt-0.5">
                               &quot;{currentYoutubeItem.hook}&quot;

@@ -1,3 +1,5 @@
+import {atomicCreditChange} from './creditLedger';
+import {ENTITLEMENTS} from './entitlements';
 import { getDb } from './db';
 import { isDatabaseEnabled } from './config';
 
@@ -32,20 +34,7 @@ export const ACTION_CREDIT_COSTS: Record<ActionType, number> = {
   admin_adjustment: 0,
 };
 
-export const TIER_LIMITS: Record<UserTier, { maxMetaAccounts: number; label: string }> = {
-  free: {
-    maxMetaAccounts: 3,
-    label: 'Free Tier',
-  },
-  starter: {
-    maxMetaAccounts: 10,
-    label: 'Starter ($10)',
-  },
-  pro: {
-    maxMetaAccounts: 50,
-    label: 'Pro ($30)',
-  },
-};
+export const TIER_LIMITS = ENTITLEMENTS;
 
 export interface WalletState {
   availableCredits: number;
@@ -67,7 +56,7 @@ export interface VerificationResult {
 export async function getUserWallet(userId: string): Promise<WalletState> {
   const sql = getDb();
   if (!sql) {
-    return { availableCredits: 50, tier: 'free' };
+    throw new Error('Account storage is unavailable.');
   }
 
   const rows = await sql`
@@ -152,78 +141,12 @@ export async function deductCredits(
     customAmount?: number;
   } = {}
 ): Promise<{ success: boolean; balanceAfter: number; creditsDeducted: number }> {
-  const requiredCredits = options.customAmount !== undefined ? options.customAmount : (ACTION_CREDIT_COSTS[actionType] || 0);
-
-  if (!isDatabaseEnabled()) {
-    return { success: true, balanceAfter: 999, creditsDeducted: requiredCredits };
-  }
-
-  const sql = getDb();
-  if (!sql) {
-    throw new Error('Database is not available for credit deduction.');
-  }
-
-  if (requiredCredits <= 0) {
-    const wallet = await getUserWallet(userId);
-    return { success: true, balanceAfter: wallet.availableCredits, creditsDeducted: 0 };
-  }
-
-  // Atomic deduction: only updates if available_credits >= requiredCredits
-  const updateResult = await sql`
-    UPDATE users
-    SET available_credits = available_credits - ${requiredCredits},
-        updated_at = NOW()
-    WHERE id = ${userId} AND available_credits >= ${requiredCredits}
-    RETURNING available_credits, tier
-  `;
-
-  if (!updateResult || updateResult.length === 0) {
-    throw new Error('INSUFFICIENT_CREDITS');
-  }
-
-  const balanceAfter = Number(updateResult[0].available_credits);
-
-  // Default description
-  const defaultDescriptions: Record<ActionType, string> = {
-    caption_generation: 'AI Caption & Hashtags Generation',
-    standard_voiceover: 'Standard Voiceover (Gemini / Fish Audio)',
-    premium_voiceover: 'Premium Voiceover (ElevenLabs)',
-    social_schedule: 'Meta Post / Reel Scheduling',
-    full_automation: 'Full 1-Click Automated Reel Pipeline',
-    welcome_bonus: 'Welcome Bonus',
-    topup_starter: 'Starter Top-Up ($10)',
-    topup_pro: 'Pro Top-Up ($30)',
-    admin_adjustment: 'Admin Credit Adjustment',
-  };
-
-  const finalDescription = options.description || defaultDescriptions[actionType] || 'Credit Deduction';
-  const historyId = `crd_${crypto.randomUUID().replace(/-/g, '')}`;
-
-  try {
-    await sql`
-      INSERT INTO credit_history (
-        id, user_id, amount, balance_after, action_type, description, reference_id, metadata, created_at
-      ) VALUES (
-        ${historyId},
-        ${userId},
-        ${-requiredCredits},
-        ${balanceAfter},
-        ${actionType},
-        ${finalDescription},
-        ${options.referenceId || null},
-        ${JSON.stringify(options.metadata || {})}::jsonb,
-        NOW()
-      )
-    `;
-  } catch (logErr) {
-    console.error('Warning: Failed to log credit_history entry:', logErr);
-  }
-
-  return {
-    success: true,
-    balanceAfter,
-    creditsDeducted: requiredCredits,
-  };
+  const amount=options.customAmount??ACTION_CREDIT_COSTS[actionType];
+  if(!Number.isSafeInteger(amount)||amount<0)throw new Error('Invalid credit amount.');
+  if(!isDatabaseEnabled())return {success:true,balanceAfter:999,creditsDeducted:amount};
+  if(amount===0)return {success:true,balanceAfter:(await getUserWallet(userId)).availableCredits,creditsDeducted:0};
+  const result=await atomicCreditChange(userId,-amount,actionType,options.description||actionType,options.referenceId??null,options.metadata||{});
+  return {success:true,balanceAfter:result.balance,creditsDeducted:result.replayed?0:amount};
 }
 
 /**
@@ -240,60 +163,9 @@ export async function addCredits(
     metadata?: Record<string, any>;
   } = {}
 ): Promise<{ success: boolean; balanceAfter: number; newTier: UserTier; creditsAdded: number }> {
-  const sql = getDb();
-  if (!sql) {
-    throw new Error('Database is not available for adding credits.');
-  }
-
-  const updateResult = await sql`
-    UPDATE users
-    SET available_credits = available_credits + ${amount},
-        tier = CASE 
-          WHEN ${tierUpgrade || null}::varchar IS NOT NULL THEN ${tierUpgrade}::varchar
-          ELSE tier 
-        END,
-        updated_at = NOW()
-    WHERE id = ${userId}
-    RETURNING available_credits, tier
-  `;
-
-  if (!updateResult || updateResult.length === 0) {
-    throw new Error('User not found to add credits.');
-  }
-
-  const balanceAfter = Number(updateResult[0].available_credits);
-  const newTier = (updateResult[0].tier as UserTier) || 'free';
-
-  const actionType = options.actionType || (amount === 700 ? 'topup_starter' : amount === 2200 ? 'topup_pro' : 'admin_adjustment');
-  const description = options.description || `Wallet Top-Up (+${amount} Credits)`;
-  const historyId = `crd_${crypto.randomUUID().replace(/-/g, '')}`;
-
-  try {
-    await sql`
-      INSERT INTO credit_history (
-        id, user_id, amount, balance_after, action_type, description, reference_id, metadata, created_at
-      ) VALUES (
-        ${historyId},
-        ${userId},
-        ${amount},
-        ${balanceAfter},
-        ${actionType},
-        ${description},
-        ${options.referenceId || null},
-        ${JSON.stringify(options.metadata || {})}::jsonb,
-        NOW()
-      )
-    `;
-  } catch (logErr) {
-    console.error('Warning: Failed to log credit_history top-up entry:', logErr);
-  }
-
-  return {
-    success: true,
-    balanceAfter,
-    newTier,
-    creditsAdded: amount,
-  };
+  if(!Number.isSafeInteger(amount)||amount<=0)throw new Error('Invalid credit amount.');
+  const result=await atomicCreditChange(userId,amount,options.actionType||'admin_adjustment',options.description||'Wallet top-up',options.referenceId??null,options.metadata||{},tierUpgrade);
+  return {success:true,balanceAfter:result.balance,newTier:result.tier,creditsAdded:result.replayed?0:amount};
 }
 
 /**

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { gatewayHeaders } from '@/app/lib/gatewayHeaders';
-import { readFileSync, existsSync } from 'fs';
-import { join } from 'path';
+import { localVoiceSample } from '@/app/lib/voiceSample';
+import { ownershipErrorResponse } from '@/app/lib/auth/ownership';
 
 export async function GET(
   request: NextRequest,
@@ -11,10 +11,8 @@ export async function GET(
     const { voiceId } = await params;
     
     // 1. Check local filesystem voice_samples directory first (e.g. Kokoro samples)
-    const samplePath = join(process.cwd(), 'app', 'voice_samples', `${voiceId}.wav`);
-    
-    if (existsSync(samplePath)) {
-      const audioBuffer = readFileSync(samplePath);
+    const audioBuffer = await localVoiceSample(voiceId);
+    if (audioBuffer) {
       return new NextResponse(audioBuffer, {
         headers: {
           'Content-Type': 'audio/wav',
@@ -68,9 +66,6 @@ export async function GET(
       { status: 404 }
     );
   } catch (error) {
-    return NextResponse.json(
-      { error: 'Failed to load voice sample' },
-      { status: 500 }
-    );
+    return ownershipErrorResponse(error);
   }
 }

@@ -1,3 +1,6 @@
+import {getPost} from '@/app/lib/blog/queries';
+import {postSeo} from '@/app/lib/blog/seo';
+import DatabaseBlogPost from '@/app/components/blog/DatabaseBlogPost';
 
 import {getCopy} from '@/i18n/server';
 import React from 'react';
@@ -5,8 +8,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import {Link} from '@/i18n/navigation';
 import {notFound} from 'next/navigation';
-import { FiArrowLeft, FiClock, FiCalendar, FiTag, FiMic } from 'react-icons/fi';
-import { getAllBlogPosts, getBlogPostBySlug } from '@/app/lib/blogMockData';
+import { FiClock, FiCalendar, FiTag, FiMic } from 'react-icons/fi';
+import { getAllBlogPosts } from '@/app/lib/blogMockData';
 import {getLocalizedBlogPosts} from '@/i18n/blog';
 import {isLocale, languageTags, localizePath} from '@/i18n/routing';
 import {localizedMetadata} from '@/i18n/metadata';
@@ -28,10 +31,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = (await getLocalizedBlogPosts(locale)).find(post => post.slug === slug);
 
   if (!post) {
-    return {
-      title: (await getCopy(locale))('Article Not Found | GenZee Video'),
-    };
+    const result = await getPost(locale, slug);
+    if (!result) notFound();
+    return postSeo(result.post).metadata;
   }
+
 
   const canonicalUrl = `https://www.genzee.video${localizePath(`/blog/${post.slug}`, locale)}`;
 
@@ -77,7 +81,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = allPosts.find(post => post.slug === slug);
 
   if (!post) {
-    notFound();
+    const result = await getPost(locale, slug);
+    if (!result) notFound();
+    return <DatabaseBlogPost result={result} locale={locale} />;
   }
 
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
@@ -125,7 +131,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Schema.org BlogPosting Script */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Top Navigation & Breadcrumbs */}
@@ -281,8 +287,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-[#ff9b8f] border border-[#ff7d6e]/30">
             <FiMic className="w-3 h-3" />
             {copy("AI Voice Synthesis")}</div>
-          <h3 className="text-lg sm:text-xl font-bold tracking-tight">
-            {copy("Ready to bring your video scripts to life?")}</h3>
+          <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+            {copy("Ready to bring your video scripts to life?")}</h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-md">
             {copy("Synthesize broadcast voiceovers using ElevenLabs, Google Gemini, and Fish Audio with zero setup.")}</p>
         </div>

@@ -1,10 +1,11 @@
 import { OwnershipError, requireOwnedTemplateItem, type OwnerContext } from './auth/ownership';
 import { gatewayHeaders } from './gatewayHeaders';
+import { gatewayBase } from './gateway';
 
 export async function fetchOwnedMedia(context: OwnerContext, templateId: string, itemId: string) {
   await requireOwnedTemplateItem(context, templateId, itemId);
   const query = new URLSearchParams({ user_id: context.user.id, template_id: templateId });
-  const base = process.env.VOICEOVER_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+  const base = gatewayBase();
   const response = await fetch(`${base}/api/v1/media/${encodeURIComponent(itemId)}?${query}`, {
     cache: 'no-store', signal: AbortSignal.timeout(30000),
     headers: gatewayHeaders(),

@@ -186,16 +186,19 @@ export default function YouTubeTemplatesPage() {
 
   if (error) {
     return (
-      <div className="flex items-center gap-2 p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200">
-        <FiAlertCircle className="w-5 h-5 shrink-0" />
-        <p>{errorCopy(error, copy)}</p>
-      </div>
+      <>
+        <WorkspacePageHeader title={copy("YouTube Strategies")} />
+        <div className="flex items-center gap-2 p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200">
+          <FiAlertCircle className="w-5 h-5 shrink-0" />
+          <p>{errorCopy(error, copy)}</p>
+        </div>
+      </>
     );
   }
 
   return (
     <div className="space-y-6">
-      <WorkspacePageHeader actions={<>
+      <WorkspacePageHeader title={copy("YouTube Strategies")} actions={<>
         <IconButton
           title={copy("Refresh")}
           variant="secondary"

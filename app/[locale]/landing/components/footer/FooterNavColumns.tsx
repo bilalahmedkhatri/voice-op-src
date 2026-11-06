@@ -53,9 +53,9 @@ export default function FooterNavColumns() {
     <div className="grid grid-cols-2 md:grid-cols-3 gap-8 sm:gap-10">
       {localized_NAV_SECTIONS.map((section, idx) => (
         <div key={idx} className="space-y-3.5">
-          <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+          <h2 className="text-xs font-bold text-white uppercase tracking-wider">
             {section.title}
-          </h3>
+          </h2>
           <ul className="space-y-2.5 text-xs text-slate-400">
             {section.links.map((link, lIdx) => (
               <li key={lIdx}>

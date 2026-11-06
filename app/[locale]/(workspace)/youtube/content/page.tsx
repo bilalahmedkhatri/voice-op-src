@@ -280,17 +280,20 @@ export default function YouTubeContentPage() {
 
   if (error) {
     return (
-      <div className="space-y-4">
-        <Link
-          href="/youtube/templates"
-          className="inline-flex items-center gap-2 text-sm text-red-600 hover:underline"
-        >
-          <FiArrowLeft /> {copy(" Back to YouTube Strategies")}</Link>
-        <div className="flex items-center gap-2 p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
-          <FiAlertCircle className="w-5 h-5" />
-          <p>{errorCopy(error, copy)}</p>
+      <>
+        <WorkspacePageHeader title={copy("YouTube Content Strategy")} />
+        <div className="space-y-4">
+          <Link
+            href="/youtube/templates"
+            className="inline-flex items-center gap-2 text-sm text-red-600 hover:underline"
+          >
+            <FiArrowLeft /> {copy(" Back to YouTube Strategies")}</Link>
+          <div className="flex items-center gap-2 p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
+            <FiAlertCircle className="w-5 h-5" />
+            <p>{errorCopy(error, copy)}</p>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 

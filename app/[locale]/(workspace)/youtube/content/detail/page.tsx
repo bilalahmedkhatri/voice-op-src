@@ -519,12 +519,12 @@ export default function YouTubeContentDetailPage() {
           {item?.audio_list && item.audio_list.length > 0 ? (
             <div className="mt-6 bg-slate-50/70 p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                   <span>{copy("Generated Voiceovers")}</span>
                   <span className="px-1.5 py-0.5 bg-orange-100 text-[#c83a2a] rounded-full text-[10px] font-bold">
                     {item.audio_list.length}
                   </span>
-                </h3>
+                </h2>
               </div>
 
               {/* Multiple Voice Selection Chips */}
@@ -593,7 +593,7 @@ export default function YouTubeContentDetailPage() {
             </div>
           ) : (item?.audio_url || item?.voiceover_url || item?.job_id) ? (
             <div className="mt-6">
-              <h3 className="text-sm font-bold text-slate-800 mb-3 uppercase tracking-wider">{copy("Generated Voiceover")}</h3>
+              <h2 className="text-sm font-bold text-slate-800 mb-3 uppercase tracking-wider">{copy("Generated Voiceover")}</h2>
               <AudioPlayer
                 audioUrl={item.audio_url || item.voiceover_url}
                 jobId={item.job_id}

@@ -42,6 +42,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error('Session check error:', error);
-    return NextResponse.json({ authenticated: false, user: null }, { status: 500 });
+    return NextResponse.json({ error: 'Account verification is temporarily unavailable.' }, { status: 503, headers: {'Cache-Control':'private, no-store'} });
   }
 }

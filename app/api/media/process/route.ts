@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { gatewayHeaders } from '@/app/lib/gatewayHeaders';
+import { gatewayBase } from '@/app/lib/gateway';
 import { requireUser, requireOwnedTemplateItem, ownershipErrorResponse } from '@/app/lib/auth/ownership';
 import { fetchOwnedMedia, ownedMediaUrl } from '@/app/lib/ownedMedia';
 
@@ -20,7 +21,7 @@ export async function POST(request: NextRequest) {
     }
 
     await requireOwnedTemplateItem(context, template_id, item_id);
-    const apiUrl = process.env.VOICEOVER_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const apiUrl = gatewayBase();
     
     const backendPayload: Record<string, unknown> = {
       user_id: user.id, // e.g., google-oauth2|123456789
@@ -67,7 +68,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Missing item_id or urls array' }, { status: 400 });
     }
 
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const apiUrl = gatewayBase();
     
     const media = await fetchOwnedMedia(context, template_id, item_id);
     const ownedUrls = urls.map((url: unknown) => ownedMediaUrl(media.data, url));

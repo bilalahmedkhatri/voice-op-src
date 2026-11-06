@@ -1,5 +1,5 @@
 
-import {useCopy} from '@/i18n/copy';
+import { useCopy } from '@/i18n/copy';
 interface WorkspaceLoadingProps {
   fullScreen?: boolean;
 }
@@ -29,7 +29,7 @@ export default function WorkspaceLoading({ fullScreen = false }: WorkspaceLoadin
               />
             ))}
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{copy("Loading...")}</h1>
+          <p className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{copy("Loading...")}</p>
         </div>
       </div>
     </section>

@@ -443,17 +443,20 @@ export default function FacebookContentPage() {
 
   if (error) {
     return (
-      <div className="space-y-4">
-        <Link
-          href="/facebook/templates"
-          className="inline-flex items-center gap-2 text-sm text-[#c83a2a] hover:underline font-medium"
-        >
-          <FiArrowLeft /> {copy(" Back to Facebook Plans")}</Link>
-        <div className="flex items-center gap-2 p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200">
-          <FiAlertCircle className="w-5 h-5" />
-          <p>{errorCopy(error, copy)}</p>
+      <>
+        <WorkspacePageHeader title={copy("Facebook Content Plan")} />
+        <div className="space-y-4">
+          <Link
+            href="/facebook/templates"
+            className="inline-flex items-center gap-2 text-sm text-[#c83a2a] hover:underline font-medium"
+          >
+            <FiArrowLeft /> {copy(" Back to Facebook Plans")}</Link>
+          <div className="flex items-center gap-2 p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200">
+            <FiAlertCircle className="w-5 h-5" />
+            <p>{errorCopy(error, copy)}</p>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
