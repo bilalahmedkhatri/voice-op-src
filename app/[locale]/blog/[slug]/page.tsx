@@ -14,6 +14,8 @@ import {getLocalizedBlogPosts} from '@/i18n/blog';
 import {isLocale, languageTags, localizePath} from '@/i18n/routing';
 import {localizedMetadata} from '@/i18n/metadata';
 
+const editorialAvatar = 'https://blogPost001.s3.eu-central-003.backblazeb2.com/blogs/creators/genzee_video/genzee-editorial-team-eb1d5a21b4a490aa.jpg';
+
 interface BlogPostPageProps {
   params: Promise<{ slug: string; locale: string }>;
 }
@@ -103,6 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     author: {
       '@type': 'Organization',
       name: copy("GenZee Editorial Team"),
+      image: editorialAvatar,
       url: 'https://www.genzee.video',
     },
     publisher: {
@@ -166,8 +169,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </p>
 
         <div className="flex items-center gap-3 pt-2 text-xs text-slate-500">
-          <div className="w-8 h-8 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs">
-            {copy("GZ")}</div>
+          <img src={editorialAvatar} alt={copy("GenZee Editorial Team")} width={32} height={32} loading="lazy" className="w-8 h-8 rounded-full object-cover" />
           <div>
             <p className="font-semibold text-slate-800">{copy("GenZee Editorial Team")}</p>
             <p className="text-[11px] text-slate-400">{copy("Audio Engineering & Video Automation")}</p>
