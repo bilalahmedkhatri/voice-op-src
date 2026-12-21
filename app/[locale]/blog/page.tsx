@@ -7,6 +7,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import PostList from '../../components/PostList';
 import {blogPage} from '@/app/lib/blog/service';
+import {listCategories} from '@/app/lib/blog/categories';
+import {blogPath} from '@/app/lib/blog/config';
+import {BlogUnavailableError} from '@/app/lib/blog/database';
+import BlogCategoryFilter, {categoryFilterLabels} from '@/app/components/blog/BlogCategoryFilter';
 import BlogPagination from '@/app/components/blog/BlogPagination';
 
 const pageMetadata: Metadata = {
@@ -25,7 +29,12 @@ export default async function Blogs({params, searchParams}: {params: Promise<{lo
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const query = await searchParams;
-  const {posts, page, hasNext, unavailable} = await blogPage(locale, Number(query.page || 1), query.category);
+  const category = typeof query.category === 'string' && query.category.trim() ? query.category.trim().slice(0, 160) : undefined;
+  const categories = await listCategories().catch(error => {
+    if (!(error instanceof BlogUnavailableError)) throw error;
+    return [];
+  });
+  const {posts, page, hasNext, unavailable} = await blogPage(locale, Number(query.page || 1), category);
 
   return (
     <div className="space-y-8">
@@ -36,10 +45,11 @@ export default async function Blogs({params, searchParams}: {params: Promise<{lo
           {copy("Explore the latest tutorials, audio AI updates, and multi-platform automation workflows for modern creators.")}</p>
       </div>
 
+      <BlogCategoryFilter action={blogPath(locale)} categories={categories} selected={category} labels={categoryFilterLabels(locale)} />
       <PostList posts={posts} />
       {unavailable && <p role="status" className="text-center text-slate-500">{copy("More articles are temporarily unavailable. Please try again shortly.")}</p>}
       {!posts.length && !unavailable && <p className="text-center text-slate-500">{copy("No published articles found.")}</p>}
-      <BlogPagination locale={locale} page={page} hasNext={hasNext} category={query.category} />
+      <BlogPagination locale={locale} page={page} hasNext={hasNext} category={category} />
     </div>
   );
 }

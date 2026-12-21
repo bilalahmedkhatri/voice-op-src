@@ -10,7 +10,7 @@ import {blogConfig} from './config';
 export async function blogPage(locale: Locale, requestedPage = 1, category?: string, search?: string) {
   const page = normalizeBlogPage(requestedPage);
   let seeds = await getLocalizedBlogPosts(locale);
-  if (category) seeds = seeds.filter(post => post.tag.toLowerCase() === category.toLowerCase());
+  if (category) seeds = seeds.filter(post => post.tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === category.toLowerCase());
   if (search) seeds = seeds.filter(post => `${post.title} ${post.description} ${post.content}`.toLowerCase().includes(search.toLowerCase()));
   try {
     const result = await listBlogPage(locale, page, seeds.map(post => ({slug: post.slug, publishDate: post.date})), category, search);
