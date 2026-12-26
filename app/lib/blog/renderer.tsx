@@ -1,16 +1,17 @@
 import 'server-only';
 import React, { createElement, type ReactNode } from 'react';
 import type { DocNode } from './document';
-import type { Asset } from './types';
+import type { Asset, BlogDetails } from './types';
 import { mediaUrl, safeLink, youtubeUrl } from './urls';
 
 const label = (value: unknown) => typeof value === 'string' ? value.slice(0, 1000) : '';
 
 // Accept only a validated document. React escapes every text and attribute.
-export function BlogContent({ document, assets }: { document: DocNode | null; assets: Asset[] }) {
+export function BlogContent({ document, assets, details }: { document: DocNode | null; assets: Asset[]; details?: BlogDetails }) {
   if (!document) return <p role="status">This article content is not available in a supported format.</p>;
   const byId = new Map(assets.map(asset => [asset.id, asset]));
   const byUrl = new Map(assets.map(asset => [asset.public_url, asset]));
+  const imageDetails = new Map((details?.content_images || []).map(item => [item.asset_id, item]));
   let heading = 0;
   function resolveAsset(node: DocNode) {
     const attrs = node.attrs || {};
@@ -79,6 +80,7 @@ export function BlogContent({ document, assets }: { document: DocNode | null; as
     }
     const asset = resolveAsset(node);
     const src = asset && mediaUrl(asset.public_url);
+    const detail = asset ? imageDetails.get(asset.id) : undefined;
     const caption = asset?.caption || label(attrs.caption);
     if (node.type === 'youtube' || (node.type === 'customVideo' && attrs.asset_id == null)) {
       const embed = youtubeUrl(attrs.src);
@@ -87,12 +89,17 @@ export function BlogContent({ document, assets }: { document: DocNode | null; as
     }
     if (!asset || !src) return null;
     let media: ReactNode;
-    if (['image', 'customImage'].includes(node.type) && asset.media_type.startsWith('image/') && asset.media_type !== 'image/svg+xml') media = <img src={src} alt={asset.alt_text || label(attrs.alt) || asset.original_filename} width={asset.width || undefined} height={asset.height || undefined} loading="lazy" decoding="async" className="w-full h-auto" />;
+    if (['image', 'customImage'].includes(node.type) && asset.media_type.startsWith('image/') && asset.media_type !== 'image/svg+xml') media = <img src={src} alt={detail?.alt_text || asset.alt_text || label(attrs.alt) || asset.original_filename} width={asset.width || undefined} height={asset.height || undefined} loading="lazy" decoding="async" className="w-full h-auto" />;
     else if (node.type === 'customVideo' && asset.media_type.startsWith('video/')) media = <video controls preload="metadata" aria-label={caption || asset.original_filename} className="w-full"><source src={src} type={asset.media_type} /><a href={src}>Download video</a></video>;
     else if (['audio', 'customAudio'].includes(node.type) && asset.media_type.startsWith('audio/')) media = <audio controls preload="none" aria-label={caption || asset.original_filename} className="w-full"><source src={src} type={asset.media_type} /><a href={src}>Download audio</a></audio>;
     else if (node.type === 'customFileAttachment' && ['application/pdf', 'text/plain', 'text/csv', 'application/zip', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'].includes(asset.media_type)) media = <a href={src} target="_blank" rel="noopener noreferrer" className="text-[#c83a2a] underline" download>{asset.original_filename}</a>;
     else return null;
-    return <figure key={key} className="my-8 overflow-hidden rounded-2xl border border-gray-200 bg-white">{media}{(caption || attribution) && <figcaption className="px-5 py-4 text-sm leading-relaxed text-gray-600">{caption}{attribution && <span className={caption ? 'mt-1 block' : 'block'}>{renderChildren(attribution)}</span>}</figcaption>}</figure>;
+    const credit = detail?.attribution?.credit || '';
+    const license = detail?.attribution?.license || '';
+    const sourceUrl = safeLink(detail?.attribution?.sourceUrl);
+    const licenseUrl = safeLink(detail?.attribution?.licenseUrl);
+    const structuredAttribution = !attribution && (credit || license) ? <span className={caption ? 'mt-1 block' : 'block'}>{credit && (sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#c83a2a] underline">Image credit: {credit}</a> : `Image credit: ${credit}`)}{license && <>{credit ? ' · ' : ''}{licenseUrl ? <a href={licenseUrl} target="_blank" rel="noopener noreferrer" className="text-[#c83a2a] underline">License: {license}</a> : `License: ${license}`}</>}</span> : null;
+    return <figure key={key} className="my-8 overflow-hidden rounded-2xl border border-gray-200 bg-white">{media}{(caption || attribution || structuredAttribution) && <figcaption className="px-5 py-4 text-sm leading-relaxed text-gray-600">{caption}{attribution && <span className={caption ? 'mt-1 block' : 'block'}>{renderChildren(attribution)}</span>}{structuredAttribution}</figcaption>}</figure>;
   }
   return <div className="max-w-4xl break-words">{render(document, 0)}</div>;
 }

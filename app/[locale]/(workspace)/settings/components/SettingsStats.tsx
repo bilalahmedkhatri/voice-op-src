@@ -1,4 +1,5 @@
 
+import {ENTITLEMENTS} from '@/app/lib/entitlements';
 import {useLocale} from 'next-intl';
 import {languageTags, type Locale} from '@/i18n/routing';
 
@@ -43,11 +44,11 @@ export default function SettingsStats({
   const getTierMeta = (t: string) => {
     switch (t.toLowerCase()) {
       case "pro":
-        return { label: copy("Pro Creator"), limit: "10 Meta Accounts • ElevenLabs Unlocked" };
+        return { label: copy("Pro Creator"), limit: copy("Up to {v0} Meta accounts", {v0: ENTITLEMENTS.pro.maxMetaAccounts}) };
       case "starter":
-        return { label: copy("Starter Studio"), limit: "3 Meta Accounts • Standard Automation" };
+        return { label: copy("Starter Studio"), limit: copy("Up to {v0} Meta accounts", {v0: ENTITLEMENTS.starter.maxMetaAccounts}) };
       default:
-        return { label: copy("Free Tier"), limit: "1 Meta Account • 50 Free Credits" };
+        return { label: copy("Free Tier"), limit: copy("Up to {v0} Meta accounts", {v0: ENTITLEMENTS.free.maxMetaAccounts}) };
     }
   };
 

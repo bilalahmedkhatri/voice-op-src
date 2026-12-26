@@ -27,7 +27,7 @@ import {Link} from '@/i18n/navigation';
 const pageMetadata: Metadata = {
   title: "Pricing | Pay-As-You-Go AI Voice & Social Publishing Credits | GenZee Video",
   description:
-    "Simple pay-as-you-go credits for AI voiceovers, captions and Facebook and Instagram Reel scheduling. No monthly subscription, credits never expire. Start free with 50 credits.",
+    "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.",
   alternates: {
     canonical: "https://www.genzee.video/pricing",
   },
@@ -61,8 +61,8 @@ const featureGuide = [
   },
   {
     icon: FaInfinity,
-    title: "Credits That Never Expire",
-    text: "Top up once and use your credits whenever you need them. There is no monthly reset, no lock-in and no penalty for taking a quiet month.",
+    title: "Beta Credit Wallet",
+    text: "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.",
   },
 ];
 
@@ -70,24 +70,24 @@ const howItWorks = [
   {
     step: "1",
     title: "Start with free credits",
-    text: "Every new account gets 50 free credits, enough to create around 10 full automated Reels and try the whole studio.",
+    text: "Check your available credits in the studio after signing in.",
   },
   {
     step: "2",
     title: "Use credits per action",
-    text: "Each action uses a small, fixed number of credits shown in the table below. You always know what an action will use before you run it.",
+    text: "Voiceover estimates depend on the model and script length. The studio shows the estimated credit cost before generation.",
   },
   {
     step: "3",
-    title: "Top up only when needed",
-    text: "When your balance runs low, add a Starter or Pro top-up. Credits are added instantly and stay in your wallet until you use them.",
+    title: "Paid top-ups coming soon",
+    text: "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.",
   },
 ];
 
 const faqs = [
   {
     q: "Do I need a monthly subscription?",
-    a: "No. GenZee works on pay-as-you-go credits. You only top up when you need more and nothing renews automatically.",
+    a: "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.",
   },
   {
     q: "Do my credits expire?",
@@ -103,24 +103,24 @@ const faqs = [
   },
   {
     q: "What is the difference between Starter and Pro?",
-    a: "Starter gives you standard Gemini and Fish Audio voices and up to 3 linked accounts. Pro adds premium ElevenLabs voices, up to 10 linked accounts, bulk scheduling and priority rendering, plus bonus credits.",
+    a: "Starter is listed with up to 10 linked Meta accounts, and Pro with up to 50. Premium voice access depends on available models and credits. Paid top-ups are not available during beta.",
   },
   {
     q: "Can I use the audio for monetized videos?",
-    a: "Yes. Audio created with paid credits can be used in YouTube videos, podcasts, ads and social content, subject to our Terms of Service.",
+    a: "Commercial use requires audio generated with paid credits and compliance with our Terms of Service and the voice provider license. Paid top-ups are not available during beta.",
   },
 ];
 
 const creditTable = [
   { action: "Caption and Hashtags", credits: "1 Credit", note: "AI-written caption with matching hashtags" },
-  { action: "Standard Voiceover", credits: "2 Credits", note: "Google Gemini or Fish Audio voices" },
-  { action: "Premium Voiceover", credits: "4 Credits", note: "ElevenLabs studio voices" },
+  { action: "Standard Voiceover", credits: "Estimated 1 credit per started 500 characters", note: "Google Gemini or Fish Audio voices" },
+  { action: "Premium Voiceover", credits: "Estimated 2 credits per started 500 characters", note: "ElevenLabs studio voices" },
   { action: "Post or Reel Scheduling", credits: "1 Credit", note: "Publish or schedule to Facebook and Instagram" },
   { action: "Full 1-Click Automation", credits: "5 Credits", note: "Caption, voiceover and scheduling in one step", highlight: true },
 ];
 
 const comparison: { feature: string; free: string; starter: string; pro: string }[] = [
-  { feature: "Credits included", free: "50 on sign-up", starter: "700", pro: "2,200 (with bonus)" },
+  { feature: "Credits included", free: "Check your account", starter: "700", pro: "2,200 (with bonus)" },
   { feature: "Standard voices (Gemini, Fish Audio)", free: "Yes", starter: "Yes", pro: "Yes" },
   { feature: "Premium ElevenLabs voices", free: "Yes", starter: "Yes", pro: "Yes" },
   { feature: "Linked Facebook and Instagram accounts", free: String(ENTITLEMENTS.free.maxMetaAccounts), starter: "Up to "+ENTITLEMENTS.starter.maxMetaAccounts, pro: "Up to "+ENTITLEMENTS.pro.maxMetaAccounts },
@@ -165,7 +165,7 @@ export default function PricingPage() {
             <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
               {copy("Simple, Transparent Pricing")}</h1>
             <p className="text-lg text-slate-600">
-              {copy("Pay only for what you create. Start free, top up when you need more, and keep your credits for as long as you like.")}</p>
+              {copy("GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.")}</p>
           </header>
 
           {/* Pricing Grid */}
@@ -181,10 +181,10 @@ export default function PricingPage() {
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-4xl font-black text-slate-900">{copy("Pay-As-You-Go")}</span>
                 </div>
-                <p className="text-sm font-bold text-[#c83a2a] mb-6">{copy("50 Free Credits on Sign-up")}</p>
+                <p className="text-sm font-bold text-[#c83a2a] mb-6">{copy("Check your account for available credits")}</p>
                 <ul className="space-y-3.5 text-sm text-slate-600 mb-8">
                   {[
-                    copy("Enough for about 10 full automated Reels"),
+                    copy("Explore the studio during beta"),
                     copy("Standard Gemini and Fish Audio voices"),
                     copy("Link up to 3 Meta (Facebook & Instagram) Accounts"),
                     copy("Standard scheduling"),
@@ -211,7 +211,7 @@ export default function PricingPage() {
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">{starterPkg.name}</h2>
                   <span className="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-orange-100 text-orange-950 border border-orange-200">
-                    {copy("Popular")}</span>
+                    {copy("Coming soon")}</span>
                 </div>
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-4xl font-black text-slate-900">{copy("Pay-As-You-Go")}</span>
@@ -227,20 +227,17 @@ export default function PricingPage() {
                 </ul>
               </div>
               <div className="pt-6 border-t border-slate-100">
-                <Link
-                  href="/admin"
-                  className="w-full py-3.5 px-4 bg-[#ff7d6e] hover:bg-[#e04836] text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-                >
+                <button type="button" disabled className="w-full py-3.5 px-4 bg-slate-200 text-slate-600 text-sm font-bold rounded-xl cursor-not-allowed flex items-center justify-center gap-2">
                   <FaBolt />
-                  <span>{copy("Get ")}{starterPkg.name}</span>
-                </Link>
+                  {copy("Coming soon")}
+                </button>
               </div>
             </div>
 
             {/* Pro */}
             <div className="bg-gradient-to-b from-orange-50/40 via-white to-white border-2 border-[#ff7d6e] rounded-3xl p-8 shadow-lg flex flex-col justify-between relative ring-4 ring-[#ff7d6e]/10">
               <div className="absolute -top-4 right-8 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-                <FaCrown className="text-xs" /> {copy(" Best Value")}</div>
+                <FaCrown className="text-xs" /> {copy(" Coming soon")}</div>
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">{proPkg.name}</h2>
@@ -261,13 +258,10 @@ export default function PricingPage() {
                 </ul>
               </div>
               <div className="pt-6 border-t border-slate-100">
-                <Link
-                  href="/admin"
-                  className="w-full py-3.5 px-4 bg-[#ff7d6e] hover:bg-[#e04836] text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-                >
+                <button type="button" disabled className="w-full py-3.5 px-4 bg-slate-200 text-slate-600 text-sm font-bold rounded-xl cursor-not-allowed flex items-center justify-center gap-2">
                   <FaCrown />
-                  <span>{copy("Get ")}{proPkg.name}</span>
-                </Link>
+                  {copy("Coming soon")}
+                </button>
               </div>
             </div>
           </section>
@@ -352,7 +346,7 @@ export default function PricingPage() {
             </div>
             <div className="pt-6 border-t border-slate-100 flex items-center gap-2 text-sm text-slate-500">
               <FaShieldAlt className="text-emerald-600 text-lg shrink-0" />
-              <span>{copy("Secure checkout. Credits are added to your wallet right after payment.")}</span>
+              <span>{copy("GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.")}</span>
             </div>
           </section>
 

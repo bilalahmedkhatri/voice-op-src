@@ -13,11 +13,11 @@ interface FaqItem {
 const FAQS: FaqItem[] = [
   {
     q: 'Can I monetize videos created with GenZee voices on YouTube?',
-    a: 'Yes, absolutely. The synthesized audio generated via ElevenLabs, Fish Audio, and Google Gemini models is fully permitted for commercial monetization across YouTube AdSense, sponsored videos, podcasts, and digital products.',
+    a: 'Commercial use requires audio generated with paid credits and compliance with our Terms of Service and the voice provider license. Paid top-ups are not available during beta.',
   },
   {
     q: 'How does Facebook and Instagram publishing work?',
-    a: 'GenZee connects directly to the official Pages and Channels. Once you connect your Facebook Page, Instagram Profile, and Youtube Channel you can draft video captions, attach audio or video assets, and schedule published Reels or feed updates directly from your dashboard.',
+    a: 'Connect your Facebook Page and linked Instagram professional account to draft and schedule supported content. YouTube features are for content planning.',
   },
   {
     q: 'What is the Prompt-to-JSON Campaign feature?',
@@ -25,11 +25,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: 'Is there an offline mode or guest access?',
-    a: 'Yes! When logged in, your history and presets sync securely across your devices. In guest mode, all your scripts and voiceover projects remain 100% private and stored locally on your device with zero server tracking.',
+    a: 'Signed-in history and presets can sync across devices; local storage is available. Voice generation requires an internet connection.',
   },
   {
     q: 'What audio formats are exported?',
-    a: 'All synthesized voiceovers can be downloaded directly in uncompressed 24kHz WAV format, providing crystal-clear studio fidelity without MP3 compression artifacts.',
+    a: 'Download available WAV audio. Audio properties vary by model.',
   },
 ];
 

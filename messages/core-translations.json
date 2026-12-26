@@ -866,5 +866,208 @@
     "Connectez jusqu’à 50 comptes Meta (Facebook et Instagram)",
     "Conecta hasta 50 cuentas de Meta (Facebook e Instagram)",
     "Koppel maximaal 50 Meta-accounts (Facebook en Instagram)"
+  ],
+  "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.": [
+    "GenZee находится в бета-тестировании. Платные пополнения пока недоступны. Проверьте доступные кредиты в аккаунте.",
+    "O GenZee está em beta. Os carregamentos pagos ainda não estão disponíveis. Consulte os créditos disponíveis na sua conta.",
+    "GenZee est en bêta. Les recharges payantes ne sont pas encore disponibles. Consultez les crédits disponibles dans votre compte.",
+    "GenZee está en beta. Las recargas de pago aún no están disponibles. Consulta los créditos disponibles en tu cuenta.",
+    "GenZee is in bèta. Betaalde opwaarderingen zijn nog niet beschikbaar. Bekijk je beschikbare credits in je account."
+  ],
+  "Up to {v0} Meta accounts": [
+    "До {v0} аккаунтов Meta",
+    "Até {v0} contas Meta",
+    "Jusqu’à {v0} comptes Meta",
+    "Hasta {v0} cuentas de Meta",
+    "Tot {v0} Meta-accounts"
+  ],
+  "Coming soon": [
+    "Скоро",
+    "Em breve",
+    "Bientôt disponible",
+    "Próximamente",
+    "Binnenkort"
+  ],
+  "Commercial use requires audio generated with paid credits and compliance with our Terms of Service and the voice provider license. Paid top-ups are not available during beta.": [
+    "Коммерческое использование требует аудио, созданного за платные кредиты, и соблюдения наших Условий и лицензии поставщика голоса. Платные пополнения пока недоступны.",
+    "A utilização comercial exige áudio gerado com créditos pagos e o cumprimento dos nossos Termos de Serviço e da licença do fornecedor de voz. Os carregamentos pagos não estão disponíveis durante a fase beta.",
+    "Un usage commercial exige un audio généré avec des crédits payants et le respect de nos conditions de service et de la licence du fournisseur de voix. Les recharges payantes sont indisponibles pendant la bêta.",
+    "El uso comercial requiere audio generado con créditos de pago y cumplir nuestros términos de servicio y la licencia del proveedor de voz. Las recargas de pago no están disponibles durante la beta.",
+    "Commercieel gebruik vereist audio die met betaalde credits is gegenereerd en naleving van onze servicevoorwaarden en de licentie van de stemaanbieder. Betaalde opwaarderingen zijn tijdens de bèta niet beschikbaar."
+  ],
+  "Starter is listed with up to 10 linked Meta accounts, and Pro with up to 50. Premium voice access depends on available models and credits. Paid top-ups are not available during beta.": [
+    "Starter предусматривает до 10 подключённых аккаунтов Meta, Pro — до 50. Доступ к премиум-голосам зависит от доступных моделей и кредитов. Платные пополнения пока недоступны.",
+    "O plano Starter prevê até 10 contas Meta associadas e o Pro até 50. O acesso a vozes premium depende dos modelos e créditos disponíveis. Os carregamentos pagos não estão disponíveis durante a fase beta.",
+    "Starter prévoit jusqu’à 10 comptes Meta associés, et Pro jusqu’à 50. L’accès aux voix premium dépend des modèles et crédits disponibles. Les recharges payantes sont indisponibles pendant la bêta.",
+    "Starter contempla hasta 10 cuentas de Meta vinculadas y Pro hasta 50. El acceso a voces prémium depende de los modelos y créditos disponibles. Las recargas de pago no están disponibles durante la beta.",
+    "Starter vermeldt maximaal 10 gekoppelde Meta-accounts en Pro maximaal 50. Toegang tot premiumstemmen hangt af van de beschikbare modellen en credits. Betaalde opwaarderingen zijn tijdens de bèta niet beschikbaar."
+  ],
+  " Coming soon": [
+    " Скоро",
+    " Em breve",
+    " Bientôt disponible",
+    " Próximamente",
+    " Binnenkort"
+  ],
+  "The studio is in beta for creators and agencies.": [
+    "Студия находится в бета-тестировании для авторов и агентств.",
+    "O estúdio está em beta para criadores e agências.",
+    "Le studio est en bêta pour les créateurs et les agences.",
+    "El estudio está en beta para creadores y agencias.",
+    "De studio is in bèta voor makers en bureaus."
+  ],
+  "Check your account for available credits": [
+    "Проверьте доступные кредиты в аккаунте",
+    "Consulte os créditos disponíveis na sua conta",
+    "Consultez les crédits disponibles dans votre compte",
+    "Consulta los créditos disponibles en tu cuenta",
+    "Bekijk je beschikbare credits in je account"
+  ],
+  "Voiceover estimates depend on the model and script length. The studio shows the estimated credit cost before generation.": [
+    "Оценка стоимости озвучивания зависит от модели и длины текста. Студия показывает число кредитов до генерации.",
+    "A estimativa de locução depende do modelo e do comprimento do guião. O estúdio mostra o custo estimado em créditos antes de gerar.",
+    "Le coût estimé de la voix off dépend du modèle et de la longueur du script. Le studio affiche le coût estimé en crédits avant la génération.",
+    "La estimación de la locución depende del modelo y de la longitud del guion. El estudio muestra el coste estimado en créditos antes de generar.",
+    "De geschatte voice-overkosten hangen af van het model en de lengte van het script. De studio toont de geschatte creditkosten vóór het genereren."
+  ],
+  "Paid top-ups coming soon": [
+    "Платные пополнения скоро",
+    "Carregamentos pagos em breve",
+    "Recharges payantes bientôt disponibles",
+    "Recargas de pago próximamente",
+    "Betaalde opwaarderingen binnenkort"
+  ],
+  "Check your account": [
+    "Проверьте аккаунт",
+    "Consulte a sua conta",
+    "Consultez votre compte",
+    "Consulta tu cuenta",
+    "Bekijk je account"
+  ],
+  "Beta Credit Wallet": [
+    "Кредиты бета-версии",
+    "Carteira de créditos beta",
+    "Portefeuille de crédits bêta",
+    "Monedero de créditos beta",
+    "Bèta-creditwallet"
+  ],
+  "Check your available credits in the studio after signing in.": [
+    "Войдите в студию и проверьте доступные кредиты.",
+    "Inicie sessão e consulte os créditos disponíveis no estúdio.",
+    "Connectez-vous et consultez vos crédits disponibles dans le studio.",
+    "Inicia sesión y consulta tus créditos disponibles en el estudio.",
+    "Meld je aan en bekijk je beschikbare credits in de studio."
+  ],
+  "GenZee is designed to support ElevenLabs, Fish Audio and Google Gemini voices. Available models and voices depend on the current catalog in the studio.": [
+    "GenZee разработан для поддержки голосов ElevenLabs, Fish Audio и Google Gemini. Доступные модели и голоса зависят от текущего каталога студии.",
+    "O GenZee foi concebido para suportar vozes ElevenLabs, Fish Audio e Google Gemini. Os modelos e vozes disponíveis dependem do catálogo atual do estúdio.",
+    "GenZee est conçu pour prendre en charge les voix ElevenLabs, Fish Audio et Google Gemini. Les modèles et voix disponibles dépendent du catalogue actuel du studio.",
+    "GenZee está diseñado para admitir voces de ElevenLabs, Fish Audio y Google Gemini. Los modelos y voces disponibles dependen del catálogo actual del estudio.",
+    "GenZee is ontworpen voor stemmen van ElevenLabs, Fish Audio en Google Gemini. De beschikbare modellen en stemmen hangen af van de huidige studiocatalogus."
+  ],
+  "Premium voice access depends on available models and credits": [
+    "Доступ к премиум-голосам зависит от доступных моделей и кредитов",
+    "O acesso a vozes premium depende dos modelos e créditos disponíveis",
+    "L’accès aux voix premium dépend des modèles et crédits disponibles",
+    "El acceso a voces prémium depende de los modelos y créditos disponibles",
+    "Toegang tot premiumstemmen hangt af van beschikbare modellen en credits"
+  ],
+  "Explore the studio during beta": [
+    "Попробуйте студию в бета-версии",
+    "Explore o estúdio durante a fase beta",
+    "Explorez le studio pendant la bêta",
+    "Explora el estudio durante la beta",
+    "Ontdek de studio tijdens de bèta"
+  ],
+  "Estimated 2 credits per started 500 characters": [
+    "Оценка: 2 кредита за каждые начатые 500 символов",
+    "Estimativa: 2 créditos por cada bloco iniciado de 500 caracteres",
+    "Estimation : 2 crédits par tranche entamée de 500 caractères",
+    "Estimación: 2 créditos por cada tramo iniciado de 500 caracteres",
+    "Geschat: 2 credits per begonnen blok van 500 tekens"
+  ],
+  "Help with AI voice generation, available credits, audio downloads or connected social accounts.": [
+    "Помощь с ИИ-озвучиванием, доступными кредитами, загрузкой аудио и подключёнными соцсетями.",
+    "Ajuda com locução por IA, créditos disponíveis, transferências de áudio ou contas sociais associadas.",
+    "Aide pour les voix off IA, les crédits disponibles, les téléchargements audio ou les comptes sociaux connectés.",
+    "Ayuda con la locución por IA, los créditos disponibles, las descargas de audio o las cuentas sociales vinculadas.",
+    "Hulp bij AI-voice-overs, beschikbare credits, audiodownloads of gekoppelde sociale accounts."
+  ],
+  "Estimated 1 credit per started 500 characters": [
+    "Оценка: 1 кредит за каждые начатые 500 символов",
+    "Estimativa: 1 crédito por cada bloco iniciado de 500 caracteres",
+    "Estimation : 1 crédit par tranche entamée de 500 caractères",
+    "Estimación: 1 crédito por cada tramo iniciado de 500 caracteres",
+    "Geschat: 1 credit per begonnen blok van 500 tekens"
+  ],
+  "Connect your Facebook Page and linked Instagram professional account to draft and schedule supported content. YouTube features are for content planning.": [
+    "Подключите страницу Facebook и связанный профессиональный аккаунт Instagram для создания и планирования поддерживаемого контента. Функции YouTube предназначены для планирования контента.",
+    "Associe a sua página do Facebook e a conta profissional do Instagram para criar e agendar conteúdo suportado. As funcionalidades do YouTube destinam-se ao planeamento de conteúdo.",
+    "Connectez votre page Facebook et le compte professionnel Instagram associé pour préparer et programmer les contenus pris en charge. Les fonctionnalités YouTube servent à planifier le contenu.",
+    "Conecta tu página de Facebook y tu cuenta profesional de Instagram vinculada para redactar y programar contenido compatible. Las funciones de YouTube sirven para planificar contenido.",
+    "Koppel je Facebook-pagina en gekoppelde professionele Instagram-account om ondersteunde content op te stellen en in te plannen. YouTube-functies zijn bedoeld voor contentplanning."
+  ],
+  "GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits. Voiceover estimates depend on the model and script length. The studio shows the estimated credit cost before generation.": [
+    "GenZee находится в бета-тестировании. Платные пополнения пока недоступны. Проверьте доступные кредиты в аккаунте. Оценка стоимости озвучивания зависит от модели и длины текста. Студия показывает число кредитов до генерации.",
+    "O GenZee está em beta. Os carregamentos pagos ainda não estão disponíveis. Consulte os créditos disponíveis na sua conta. A estimativa de locução depende do modelo e do comprimento do guião. O estúdio mostra o custo estimado em créditos antes de gerar.",
+    "GenZee est en bêta. Les recharges payantes ne sont pas encore disponibles. Consultez les crédits disponibles dans votre compte. Le coût estimé de la voix off dépend du modèle et de la longueur du script. Le studio affiche le coût estimé en crédits avant la génération.",
+    "GenZee está en beta. Las recargas de pago aún no están disponibles. Consulta los créditos disponibles en tu cuenta. La estimación de la locución depende del modelo y de la longitud del guion. El estudio muestra el coste estimado en créditos antes de generar.",
+    "GenZee is in bèta. Betaalde opwaarderingen zijn nog niet beschikbaar. Bekijk je beschikbare credits in je account. De geschatte voice-overkosten hangen af van het model en de lengte van het script. De studio toont de geschatte creditkosten vóór het genereren."
+  ],
+  "Varies": [
+    "Зависит от модели",
+    "Variável",
+    "Variable",
+    "Variable",
+    "Variabel"
+  ],
+  "Current catalog": [
+    "Текущий каталог",
+    "Catálogo atual",
+    "Catalogue actuel",
+    "Catálogo actual",
+    "Huidige catalogus"
+  ],
+  "Beta": [
+    "Бета",
+    "Beta",
+    "Bêta",
+    "Beta",
+    "Bèta"
+  ],
+  "WAV": [
+    "WAV",
+    "WAV",
+    "WAV",
+    "WAV",
+    "WAV"
+  ],
+  "Generation time depends on the selected model, script length and service availability.": [
+    "Время генерации зависит от модели, длины текста и доступности сервиса.",
+    "O tempo de geração depende do modelo selecionado, do comprimento do guião e da disponibilidade do serviço.",
+    "Le temps de génération dépend du modèle choisi, de la longueur du script et de la disponibilité du service.",
+    "El tiempo de generación depende del modelo elegido, de la longitud del guion y de la disponibilidad del servicio.",
+    "De generatietijd hangt af van het gekozen model, de scriptlengte en de beschikbaarheid van de dienst."
+  ],
+  "Check the studio catalog for available models and voices.": [
+    "Проверьте доступные модели и голоса в каталоге студии.",
+    "Consulte o catálogo do estúdio para ver os modelos e vozes disponíveis.",
+    "Consultez le catalogue du studio pour connaître les modèles et voix disponibles.",
+    "Consulta el catálogo del estudio para ver los modelos y voces disponibles.",
+    "Bekijk de studiocatalogus voor beschikbare modellen en stemmen."
+  ],
+  "Signed-in history and presets can sync across devices; local storage is available. Voice generation requires an internet connection.": [
+    "История и пресеты могут синхронизироваться после входа; доступно локальное хранение. Для генерации голоса нужен интернет.",
+    "O histórico e as predefinições podem ser sincronizados após iniciar sessão; existe armazenamento local. A geração de voz requer ligação à Internet.",
+    "L’historique et les préréglages peuvent être synchronisés après connexion ; le stockage local est disponible. La génération vocale nécessite une connexion Internet.",
+    "El historial y los ajustes predefinidos pueden sincronizarse tras iniciar sesión; hay almacenamiento local. La generación de voz requiere conexión a Internet.",
+    "Geschiedenis en voorinstellingen kunnen na aanmelding synchroniseren; lokale opslag is beschikbaar. Stemgeneratie vereist een internetverbinding."
+  ],
+  "Download available WAV audio. Audio properties vary by model.": [
+    "Скачивайте доступное аудио WAV. Характеристики аудио зависят от модели.",
+    "Transfira o áudio WAV disponível. As propriedades do áudio variam conforme o modelo.",
+    "Téléchargez l’audio WAV disponible. Les caractéristiques audio varient selon le modèle.",
+    "Descarga el audio WAV disponible. Las propiedades del audio varían según el modelo.",
+    "Download beschikbare WAV-audio. Audio-eigenschappen verschillen per model."
   ]
 }

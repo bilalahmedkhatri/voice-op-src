@@ -43,7 +43,7 @@ export const TOPUP_PACKAGES: Record<'starter' | 'pro', TopupPackage> = {
     features: [
       '2,200 Non-expiring Credits (Bonus Included)',
       'Enough for 440 Full Automated Reels',
-      'Premium Voices (ElevenLabs) Unlocked',
+      'Premium voice access depends on available models and credits',
       'Link up to 50 Meta (Facebook & Instagram) Accounts',
       'Bulk Scheduling & Priority Rendering',
     ],

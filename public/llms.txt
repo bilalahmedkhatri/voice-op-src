@@ -5,21 +5,24 @@
 ## Overview
 GenZee Video (https://www.genzee.video) unites multi-model AI voice synthesis, prompt-to-JSON campaign orchestration, and 1-click social media publishing for creators, agencies, and digital marketers.
 
+GenZee is in beta. Paid top-ups are not available yet. Voice model availability and credit estimates depend on the studio catalog.
+
 ## Features & Core Capabilities
 - Multi-Model AI Voice Synthesis: ElevenLabs, Google Gemini Voice, and Fish Audio broadcast-grade narration.
 - Social Media Automation: Preview, schedule, and publish Facebook Feed posts and Instagram Reels.
 - YouTube Strategy Engine: Long-form scripts and Shorts generation from structured campaign prompts.
 - Prompt-to-JSON Pipeline: Ingest prompts from Claude, ChatGPT, Gemini, and DeepSeek into structured calendars.
-- Dual-Mode Storage: Cloud database syncing with 100% offline local IndexedDB operation.
+- Dual-Mode Storage: Signed-in cloud syncing and local IndexedDB storage; voice generation requires a network connection.
 
 ## Key Links & Documentation
-- [Homepage & Studio](https://www.genzee.video/): Main landing page and live interactive speech synthesis studio.
+- [Homepage & Studio](https://www.genzee.video/en): Main landing page and live interactive speech synthesis studio.
+- [Pricing and beta credit availability](https://www.genzee.video/en/pricing): Estimated voiceover credit use and planned top-ups.
 - [Blog & Guides](https://www.genzee.video/blog): Tutorials, audio AI updates, and creator growth workflows.
-- [About Us](https://www.genzee.video/about-us): Mission, creator OS architecture, and team background.
-- [Frequently Asked Questions](https://www.genzee.video/faq): Common questions regarding voice models, quotas, and licensing.
-- [Contact Support](https://www.genzee.video/contact-us): Creator and agency support channels.
-- [Privacy Policy](https://www.genzee.video/privacy-policy): User data protection, session privacy, and compliance.
-- [Terms of Service](https://www.genzee.video/terms-of-service): Terms of use and platform licensing guidelines.
+- [About Us](https://www.genzee.video/en/about-us): Mission, creator OS architecture, and team background.
+- [Frequently Asked Questions](https://www.genzee.video/en/faq): Common questions regarding voice models, quotas, and licensing.
+- [Contact Support](https://www.genzee.video/en/contact-us): Creator and agency support channels.
+- [Privacy Policy](https://www.genzee.video/en/privacy-policy): User data protection, session privacy, and compliance.
+- [Terms of Service](https://www.genzee.video/en/terms-of-service): Terms of use and platform licensing guidelines.
 
 ## Optional
 - [Full LLM Context & Platform Specification](https://www.genzee.video/llms-full.txt): In-depth guide detailing voice engines, social simulation workflows, prompt ingestion, and platform architecture.

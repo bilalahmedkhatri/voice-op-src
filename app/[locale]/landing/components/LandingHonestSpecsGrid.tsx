@@ -15,21 +15,21 @@ import {
 const SPECS = [
   {
     icon: FiZap,
-    stat: '1.2s',
+    stat: 'Varies',
     label: 'Model Inference Speed',
-    detail: 'Ultra-fast speech generation powered by ElevenLabs, Fish Audio & Gemini neural pipelines.',
+    detail: 'Generation time depends on the selected model, script length and service availability.',
   },
   {
     icon: FiVolume2,
-    stat: '54+',
+    stat: 'Current catalog',
     label: 'Natural Studio Voices',
-    detail: 'Curated male, female, and neutral voices across various regional accents.',
+    detail: 'Check the studio catalog for available models and voices.',
   },
   {
     icon: FiShield,
     stat: 'Dual Mode',
     label: 'Cloud Sync & Offline Privacy',
-    detail: 'Seamlessly auto-sync presets and history when signed in, or work 100% privately in offline mode with zero server tracking.',
+    detail: 'Signed-in history and presets can sync across devices; local storage is available. Voice generation requires an internet connection.',
   },
   {
     icon: FiShare2,
@@ -39,15 +39,15 @@ const SPECS = [
   },
   {
     icon: FiGift,
-    stat: '100% Free',
+    stat: 'Beta',
     label: 'Studio Plan Access',
-    detail: 'Generous daily generations with automatic UTC midnight quota resets.',
+    detail: 'GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.',
   },
   {
     icon: FiLayers,
-    stat: '24kHz WAV',
+    stat: 'WAV',
     label: 'Uncompressed Studio Audio',
-    detail: 'Zero compression artifacts; ready for DaVinci Resolve, CapCut, and Premiere.',
+    detail: 'Download available WAV audio. Audio properties vary by model.',
   },
 ];
 

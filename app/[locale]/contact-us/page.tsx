@@ -6,11 +6,11 @@ import {Link} from '@/i18n/navigation';
 const topics = [
   {
     title: 'Product Support',
-    text: 'Help with AI voice generation, credits and wallet top-ups, audio downloads, or connecting your Facebook and Instagram accounts.',
+    text: 'Help with AI voice generation, available credits, audio downloads or connected social accounts.',
   },
   {
     title: 'Billing & Credits',
-    text: 'Questions about Pay-As-You-Go credit purchases, receipts, failed transactions or credit refunds for failed generations.',
+    text: 'GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.',
   },
   {
     title: 'Agency & Business',

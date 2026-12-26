@@ -33,7 +33,7 @@ import {
 } from '../../../lib/localPresetStorage';
 import FormatSelectionModal, { VideoFormat } from '../../../components/FormatSelectionModal';
 import { Button } from '@/components/ui';
-import { calculateVoiceCost } from '../../../lib/pricing';
+import { calculateVoiceCost, hasInsufficientVoiceCredits } from '../../../lib/pricing';
 
 export default function AdminVoiceStudioPage() {
   const copy = useCopy();
@@ -217,13 +217,15 @@ export default function AdminVoiceStudioPage() {
 
   const selectedModelObj = apiModels.find((m) => m.name === selectedModelId);
   const selectedProvider = selectedModelObj?.provider;
+  const currentEstimatedCost = calculateVoiceCost(params.text.length, selectedModelId, selectedProvider);
+  const isLimitReached = hasInsufficientVoiceCredits(isOnlineDb, isAuthenticated, availableCredits, currentEstimatedCost);
 
   const handleGenerateClick = () => {
     if (isOnlineDb && !isAuthenticated) {
       window.location.href = browserSignInUrl();
       return;
     }
-    if (isOnlineDb && isAuthenticated && availableCredits !== null && availableCredits < 2) {
+    if (isLimitReached) {
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('open-topup-modal'));
       }
@@ -243,7 +245,6 @@ export default function AdminVoiceStudioPage() {
   };
 
   const isAuthRequired = isOnlineDb && !isAuthenticated;
-  const isLimitReached = isOnlineDb && isAuthenticated && availableCredits !== null && availableCredits < 2;
 
   const selectedVoiceObj = apiVoices.find((v) => v.voice_id === selectedApiVoice);
   const activeVoiceMeta = selectedVoiceObj
@@ -255,8 +256,6 @@ export default function AdminVoiceStudioPage() {
       model_id: selectedModelId,
     }
     : null;
-
-  const currentEstimatedCost = calculateVoiceCost(params.text.length, selectedModelId, selectedProvider);
 
   return (
     <div className="space-y-6 mx-auto">
@@ -298,7 +297,6 @@ export default function AdminVoiceStudioPage() {
             <TextInput
               text={params.text}
               onTextChange={(text) => setParams({ ...params, text })}
-              disabled={isLimitReached}
               selectedModelId={selectedModelId}
               selectedProvider={selectedProvider}
             />

@@ -38,3 +38,8 @@ export const calculateVoiceCost = (charCount: number, modelId: string, provider?
   
   return steps * costPerStep;
 };
+
+/** UI preflight only; the server still validates and reserves the actual debit. */
+export function hasInsufficientVoiceCredits(online: boolean, authenticated: boolean, balance: number | null, estimatedCost: number): boolean {
+  return online && authenticated && balance !== null && balance < estimatedCost;
+}

@@ -15,9 +15,15 @@ export async function GET(request: NextRequest, {params}: {params: Promise<{slug
     const result = await getPost(locale, slug);
     if (!result) return NextResponse.json({error: 'Post not found'}, {status: 404});
     // Only explicitly selected public fields leave the server.
-    return NextResponse.json({...cardView(result.post), document: result.document,
+    return NextResponse.json({
+      ...cardView(result.post),
+      id: result.post.id,
+      document: result.document,
+      blog_details_json: result.post.blog_details_json,
+      metadata_json: result.post.metadata_json,
       author: {name: result.post.author_name, designation: result.post.author_designation},
-      date: result.post.published_at.toISOString(), modified: result.post.updated_at.toISOString(),
+      date: result.post.published_at.toISOString(),
+      modified: result.post.updated_at.toISOString(),
       assets: result.assets.filter(asset => mediaUrl(asset.public_url)).map(asset => ({id: asset.id, public_url: asset.public_url,
         media_type: asset.media_type, alt_text: asset.alt_text, caption: asset.caption, width: asset.width, height: asset.height})),
     }, {headers: {'Cache-Control': 'no-store'}});

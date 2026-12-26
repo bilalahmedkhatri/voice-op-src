@@ -35,7 +35,7 @@ export default function TermsOfServiceContent() {
     body: (
       <>
         <p>
-          {copy("GenZee uses a Pay-As-You-Go credit wallet, so there is no forced subscription. You top up credits and spend them when you generate voiceovers or use paid features.")}</p>
+          {copy("GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.")}</p>
         <ul className="list-disc pl-6 space-y-1">
           <li>{copy("Credit cost depends on the voice model and the length of the content generated.")}</li>
           <li>{copy("Payments are processed securely by third-party payment providers.")}</li>

@@ -12,11 +12,11 @@ const values = [
   },
   {
     title: 'Studio-Grade Quality',
-    text: 'We focus on premium AI voice technology from ElevenLabs, Fish Audio and Google Gemini so your voiceovers sound natural, expressive and ready for monetized content.',
+    text: 'GenZee is designed to support ElevenLabs, Fish Audio and Google Gemini voices. Available models and voices depend on the current catalog in the studio.',
   },
   {
     title: 'Fair, Transparent Pricing',
-    text: 'No locked subscriptions. GenZee uses a simple Pay-As-You-Go credit wallet: top up when you need to, and only pay for what you generate.',
+    text: 'GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits.',
   },
   {
     title: 'Privacy & Trust',
@@ -63,7 +63,7 @@ export default function AboutUsContent() {
         <p className="text-slate-600 leading-relaxed">
           {copy("GenZee started with a simple frustration: producing one short-form video meant juggling a text-to-speech tool, a spreadsheet for content ideas, an audio editor and a separate scheduler for each social network. Creators were spending more time moving files around than creating. We built GenZee to put the entire pipeline of script, AI voiceover, preview and publish in one place.")}</p>
         <p className="text-slate-600 leading-relaxed">
-          {copy("Today, thousands of scripts, voiceovers and scheduled posts flow through the studio, helping solo creators publish consistently and helping agencies serve more clients without growing their team.")}</p>
+          {copy("The studio is in beta for creators and agencies.")}</p>
       </section>
 
       <section className="space-y-3" aria-labelledby="mission-vision">

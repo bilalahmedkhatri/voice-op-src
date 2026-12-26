@@ -30,11 +30,11 @@ const faqs = [
   },
   {
     q: 'How does GenZee pricing work?',
-    a: 'GenZee uses a simple Pay-As-You-Go credit wallet with no forced subscription. You top up credits and spend them only when you generate voiceovers or use paid features. Credit cost depends on the voice model and the length of your script.',
+    a: 'GenZee is in beta. Paid top-ups are not available yet. Check your account for available credits. Voiceover estimates depend on the model and script length. The studio shows the estimated credit cost before generation.',
   },
   {
     q: 'Which AI voice models does GenZee support?',
-    a: 'GenZee offers premium studio-grade text-to-speech voices powered by ElevenLabs, Fish Audio and Google Gemini, covering many languages, accents and speaking styles for narration, ads, podcasts and short-form video.',
+    a: 'GenZee is designed to support ElevenLabs, Fish Audio and Google Gemini voices. Available models and voices depend on the current catalog in the studio.',
   },
   {
     q: 'Can I schedule Facebook Reels and Instagram Reels with GenZee?',
@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     q: 'Can I use the generated voiceovers for YouTube and commercial monetization?',
-    a: 'Yes, audio synthesized with ElevenLabs, Fish Audio & Google Gemini models is fully compatible with YouTube monetization, podcasts, and commercial video production.',
+    a: 'Commercial use requires audio generated with paid credits and compliance with our Terms of Service and the voice provider license. Paid top-ups are not available during beta.',
   },
 ];
 

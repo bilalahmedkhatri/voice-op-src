@@ -16,6 +16,7 @@ export default async function DatabaseBlogPost({result, locale}: {result: NonNul
   const view = cardView(post);
   const headings = documentHeadings(document);
   const avatar = mediaUrl(post.author_avatar_url);
+  const featured = post.blog_details_json?.featured_image;
   const bio = typeof post.metadata_json?.author_description === 'string' ? post.metadata_json.author_description.slice(0, 4000) : '';
   const url = encodeURIComponent(blogUrl(locale, post.slug));
   const share = [
@@ -41,9 +42,9 @@ export default async function DatabaseBlogPost({result, locale}: {result: NonNul
         <div><p className="font-semibold text-slate-800">{post.author_name}</p>{post.author_designation && <p>{post.author_designation}</p>}{bio && <p className="mt-2 whitespace-pre-line">{bio}</p>}</div>
       </div>
     </header>
-    {post.cover && view.imageUrl !== '/icon-512.png' && <figure><img src={view.imageUrl} alt={post.cover.alt_text || post.title} width={post.cover.width || 1200} height={post.cover.height || 630} className="w-full h-auto rounded-3xl" />{post.cover.caption && <figcaption className="mt-2 text-sm text-slate-500">{post.cover.caption}</figcaption>}</figure>}
+    {post.cover && view.imageUrl !== '/icon-512.png' && <figure><img src={view.imageUrl} alt={featured?.alt_text || post.cover.alt_text || post.title} width={post.cover.width || 1200} height={post.cover.height || 630} className="w-full h-auto rounded-3xl" />{post.cover.caption && <figcaption className="mt-2 text-sm text-slate-500">{post.cover.caption}</figcaption>}</figure>}
     {headings.length > 0 && <nav aria-label={copy('Table of contents')} className="rounded-2xl border border-slate-200 p-6 space-y-3"><h2 className="font-bold text-slate-900">{copy('In This Article')}</h2><ul className="space-y-2">{headings.map(heading => <li key={heading.id}><a className="text-[#c83a2a] hover:underline" href={`#${heading.id}`}>{heading.heading}</a></li>)}</ul></nav>}
-    <BlogContent document={document} assets={assets} />
+    <BlogContent document={document} assets={assets} details={post.blog_details_json} />
     <div className="flex flex-wrap gap-3">{share.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-orange-50 text-[#c83a2a] px-4 py-2 text-sm">{name}</a>)}</div>
     <aside className="rounded-2xl bg-slate-900 text-white p-6 space-y-4"><h2 className="text-xl font-bold">{copy('Ready to bring your video scripts to life?')}</h2><p>{copy('Synthesize broadcast voiceovers using ElevenLabs, Google Gemini, and Fish Audio with zero setup.')}</p><Link href="/" className="inline-block rounded-xl bg-[#ff7d6e] px-5 py-3 text-slate-950 font-bold">{copy('Start Free')}</Link></aside>
   </article>;
