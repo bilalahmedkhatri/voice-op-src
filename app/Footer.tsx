@@ -4,7 +4,13 @@ import {useCopy, copyData} from '@/i18n/copy';
 
 import React from 'react';
 import {Link} from '@/i18n/navigation';
-import { FaHeart } from 'react-icons/fa';
+import {
+  FaFacebookF,
+  FaHeart,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from 'react-icons/fa';
 import LanguageSwitcher from '@/app/components/LanguageSwitcher';
 
 const footerLinks = [
@@ -14,6 +20,13 @@ const footerLinks = [
   { href: '/terms-of-service', text: 'Terms of Service' },
   { href: '/privacy-policy', text: 'Privacy Policy' },
   { href: '/blog', text: 'Blog' },
+];
+
+const socialLinks = [
+  { href: 'https://www.facebook.com/profile.php?id=61597889530751', label: 'Facebook', icon: FaFacebookF },
+  { href: 'https://www.instagram.com/', label: 'Instagram', icon: FaInstagram },
+  { href: 'https://www.linkedin.com/company/genzee-video/', label: 'LinkedIn', icon: FaLinkedinIn },
+  { href: 'https://www.youtube.com/', label: 'YouTube', icon: FaYoutube },
 ];
 
 export default function Footer() {
@@ -33,6 +46,22 @@ export default function Footer() {
             >
               {link.text}
             </Link>
+          ))}
+        </nav>
+
+        {/* Social links */}
+        <nav aria-label="Social media" className="flex items-center justify-center gap-3">
+          {socialLinks.map(({ href, label, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ff7d6e]/10 text-[#c83a2a] transition-colors hover:bg-[#ff7d6e] hover:text-white"
+            >
+              <Icon aria-hidden="true" />
+            </a>
           ))}
         </nav>
 

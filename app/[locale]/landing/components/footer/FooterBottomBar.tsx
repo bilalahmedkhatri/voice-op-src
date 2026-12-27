@@ -4,9 +4,22 @@ import {useCopy} from '@/i18n/copy';
 
 import React from 'react';
 import {Link} from '@/i18n/navigation';
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from 'react-icons/fa';
 import { FiArrowUp } from 'react-icons/fi';
 
 import LanguageSwitcher from '@/app/components/LanguageSwitcher';
+
+const socialLinks = [
+  { href: 'https://www.facebook.com/profile.php?id=61597889530751', label: 'Facebook', icon: FaFacebookF },
+  { href: 'https://www.instagram.com/', label: 'Instagram', icon: FaInstagram },
+  { href: 'https://www.linkedin.com/company/genzee-video/', label: 'LinkedIn', icon: FaLinkedinIn },
+  { href: 'https://www.youtube.com/', label: 'YouTube', icon: FaYoutube },
+];
 
 export default function FooterBottomBar() {
   const copy = useCopy();
@@ -34,6 +47,20 @@ export default function FooterBottomBar() {
       </div>
 
       <div className="flex items-center gap-4 flex-wrap justify-center">
+        <nav aria-label="Social media" className="flex items-center gap-2">
+          {socialLinks.map(({ href, label, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-300 transition-colors hover:bg-[#ff7d6e] hover:text-white"
+            >
+              <Icon aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
         <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">
           {copy("Privacy Policy")}</Link>
         <Link href="/terms-of-service" className="hover:text-slate-300 transition-colors">
